@@ -121,21 +121,9 @@ export default function HomePage() {
       <section className="home-section">
         <h3 className="home-section-title">功能</h3>
         <div className="home-entries">
-          <Link to="/search" className="home-entry">
-            <span className="home-entry-title">搜题解题</span>
-            <span className="home-entry-desc">粘贴题目，出分步讲解与图示</span>
-          </Link>
-          <Link to="/teach" className="home-entry">
-            <span className="home-entry-title">知识讲解</span>
-            <span className="home-entry-desc">按教材章节看知识点与例题</span>
-          </Link>
           <Link to="/materials" className="home-entry">
             <span className="home-entry-title">素材库</span>
             <span className="home-entry-desc">按作文方向筛选人物与金句</span>
-          </Link>
-          <Link to="/explore" className="home-entry">
-            <span className="home-entry-title">3D 探索</span>
-            <span className="home-entry-desc">转动几何体，看清棱与面</span>
           </Link>
         </div>
       </section>
