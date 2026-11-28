@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
 import BrandLogo from './BrandLogo'
-import { useTheme } from '../contexts/ThemeContext'
 import './AppNavigation.css'
 
 const NAV_ITEMS = [
@@ -13,7 +12,6 @@ const NAV_ITEMS = [
 
 export default function AppNavigation() {
   const location = useLocation()
-  const { toggleTheme, isDark } = useTheme()
 
   const isActive = (path) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)
@@ -43,17 +41,6 @@ export default function AppNavigation() {
         </div>
       </div>
 
-      <div className="app-nav-right">
-        {/* 设置页已随自用版摘除，主题切换挪到这里，否则深色模式没有入口 */}
-        <button
-          type="button"
-          className="app-nav-link app-nav-link--quiet"
-          onClick={toggleTheme}
-          aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
-        >
-          {isDark ? '浅色' : '深色'}
-        </button>
-      </div>
     </nav>
   )
 }
