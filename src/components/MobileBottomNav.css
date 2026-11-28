@@ -28,6 +28,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   gap: 2px;
   text-decoration: none;
   color: var(--text-muted);

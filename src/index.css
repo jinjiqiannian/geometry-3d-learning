@@ -7,43 +7,43 @@
   /* ── Brand（点亮蓝体系：墨蓝 #16294E 文字 + 结构蓝 #4D6BFE）──
      变量名保留历史叫法（--brand-orange* 现指向蓝），
      以免改动 226 处 var() 引用；语义以本注释为准。 */
-  --brand-orange: #4D6BFE;
-  --brand-orange-light: #6B85FF;
-  --brand-orange-deep: #2F4BD6;  /* 浅底小字/链接，WCAG 6.8:1 */
-  --brand-ink: #16294E;
-  --brand-gradient: linear-gradient(135deg, #4D6BFE, #6B85FF);
+  --brand-orange: #245a52;
+  --brand-orange-light: #2f6b62;
+  --brand-orange-deep: #1e4a43;  /* 浅底小字/链接 */
+  --brand-ink: #1d2422;
+  --brand-gradient: linear-gradient(135deg, #245a52, #2f6b62);
 
-  /* 兼容旧变量名（同指结构蓝） */
-  --brand-blue: #4D6BFE;
-  --brand-blue-light: #6B85FF;
-  --brand-blue-dark: #2F4BD6;
+  /* 兼容旧变量名（同指墨绿） */
+  --brand-blue: #245a52;
+  --brand-blue-light: #2f6b62;
+  --brand-blue-dark: #1e4a43;
 
   /* ── Background — 冷白底 ── */
-  --bg-deep: #ffffff;
-  --bg-base: #F7F9FE;
+  --bg-deep: #f4f5f3;
+  --bg-base: #f4f5f3;
   --bg-surface: #ffffff;
-  --bg-elevated: #EEF2FE;
-  --bg-overlay: rgba(77, 107, 254, 0.10);
-  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-elevated: #eef1ed;
+  --bg-overlay: rgba(36, 90, 82, 0.08);
+  --bg-glass: rgba(244, 245, 243, 0.88);
 
   /* ── Border — 冷灰蓝 ── */
-  --border-subtle: #E8ECF5;
-  --border-default: #D8DFF0;
-  --border-emphasis: #A9B6D6;
-  --border-focus: #4D6BFE;
+  --border-subtle: #e3e6e2;
+  --border-default: #d5dad4;
+  --border-emphasis: #b8c0ba;
+  --border-focus: #245a52;
 
   /* ── Text — 墨蓝 ── */
-  --text-primary: #16294E;
-  --text-secondary: #4A5270;
-  --text-muted: #6B6E82;
+  --text-primary: #1d2422;
+  --text-secondary: #4a5350;
+  --text-muted: #6b7472;
   --text-inverse: #ffffff;
 
   /* ── Accent (结构蓝) ── */
-  --accent: #4D6BFE;
-  --accent-hover: #3B55E6;
-  --accent-text: #2F4BD6;   /* 浅底小字/激活态文字色，6.8:1 */
-  --accent-subtle: rgba(77, 107, 254, 0.08);
-  --accent-pressed: rgba(77, 107, 254, 0.16);
+  --accent: #245a52;
+  --accent-hover: #1e4a43;
+  --accent-text: #1e4a43;   /* 浅底小字/激活态文字色 */
+  --accent-subtle: rgba(36, 90, 82, 0.08);
+  --accent-pressed: rgba(36, 90, 82, 0.16);
 
   /* ── Semantic ── */
   --color-success: #1a7f37;
@@ -52,11 +52,11 @@
   --color-info: #2563EB;
 
   /* ── Shadows — 冷色柔光 ── */
-  --shadow-xs: 0 1px 3px rgba(77, 107, 254, 0.06);
-  --shadow-sm: 0 2px 8px rgba(77, 107, 254, 0.08);
-  --shadow-md: 0 4px 16px rgba(77, 107, 254, 0.10);
-  --shadow-lg: 0 8px 32px rgba(77, 107, 254, 0.12);
-  --shadow-xl: 0 12px 48px rgba(77, 107, 254, 0.15);
+  --shadow-xs: 0 1px 3px rgba(29, 36, 34, 0.05);
+  --shadow-sm: 0 2px 8px rgba(29, 36, 34, 0.07);
+  --shadow-md: 0 4px 16px rgba(29, 36, 34, 0.08);
+  --shadow-lg: 0 8px 32px rgba(29, 36, 34, 0.10);
+  --shadow-xl: 0 12px 48px rgba(29, 36, 34, 0.12);
 
   /* ── Radius ── */
   --radius-sm: 4px;

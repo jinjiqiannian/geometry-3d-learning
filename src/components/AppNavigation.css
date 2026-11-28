@@ -397,6 +397,13 @@
     display: none;
   }
 
+  /* 触控目标不小于 44px */
+  .app-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .app-nav-right .app-nav-link--quiet:first-of-type {
     display: none;
   }
