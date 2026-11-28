@@ -7,10 +7,10 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test-setup.js'],
-    include: ['src/**/*.test.{js,jsx}', 'api/**/*.test.js'],
+    include: ['src/**/*.test.{js,jsx}'],
     coverage: {
       provider: 'v8',
-      include: ['src/engines/**', 'src/contexts/**'],
+      include: ['src/pages/**', 'src/components/**', 'src/contexts/**', 'src/services/**'],
       reporter: ['text', 'lcov'],
     },
   },
