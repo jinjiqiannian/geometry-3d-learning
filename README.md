@@ -1,70 +1,69 @@
-# 即懂 · 自用学习工具
+# 即懂 · 语文素材工具
 
-个人自用的学习工具：**数理搜题讲解 + 3D 可视化**，正在扩展语文作文素材与英语精讲。
+个人自用的语文作文素材工具：**按新高考方向分类的人物实例与金句**，
+每条素材都带权威来源与适用方向。
+
 无账号体系、无云端同步、无商业化，数据全部留在本机。
 
 | 项 | 值 |
 |---|---|
 | 形态 | Web（Vite 构建）+ 安卓 APK（Capacitor 套壳） |
-| 数据 | 纯本地 localStorage，不上传 |
-| 当前版本 | **v2.0.0**（自用版起点） |
+| 数据 | 纯本地，素材内置在应用包里 |
+| 当前版本 | **v2.0.0**（未变更，待定） |
 | 仓库 | https://github.com/jinjiqiannian/geometry-3d-learning |
 | 主分支 | `feat/scene-ir-gate` |
 
-> v1.x 是面向公众的商业产品阶段，已终止。v2.0.0 起转为个人自用，
-> 移除了账号、订阅、支付、反馈后台与服务端，只保留真正会用的功能。
+> v1.x 是面向公众的数理学习产品，v2.0.0 起转为个人自用。
+> **2026-11-29 进一步收窄：移除搜题、教学、3D 探索，只保留语文素材。**
+> 删除前的完整代码保存在标签 `before-remove-math`（`51a9b84`）。
+> 原因见 [`docs/DECISIONS.md`](docs/DECISIONS.md) D6。
 
 ---
 
 ## 当前状态
 
 ```
-npm run build   -> ✓ built in 1.91s，dist 约 2.0 MB
-npm test        -> 48 files / 558 tests passed
+npm run build   -> ✓ built in 4.34s，dist 443 KB，4 个 chunk
+npm test        -> 1 file / 5 tests passed
 ```
 
-**已完成**：搜题解题、知识讲解、3D 探索台、**安卓 Debug APK**
-**规划中**：自用首页与语文作文素材（P1）、英语精讲与生词本（P2）
+**已实现**
 
-最新 APK：`apk/jidong-2.0.0-debug.apk`（4.7 MB，包名 `com.jinjiqiannian.jidong`，
-minSdk 24 / Android 7.0+）。调试签名，可直接侧载，不需要上架。
+- **首页**：今日素材（一条人物 + 一条金句），按日期轮换，「换一批」可翻下一条
+- **素材库**（`#/materials`）：按 10 个作文方向筛选，每条展示权威来源链接
+- **素材内容**：11 位人物 + 2 条金句，全部经新华网 / 人民网 / 央广网 /
+  中国共产党新闻网核实，带 `sources[]` 与 `verified`
 
-执行计划与验收标准见 [`docs/task-cards.md`](docs/task-cards.md)。
+**已移除**
 
----
-
-## 已实现的功能
-
-### 搜题解题（`#/search`，默认首页）
-
-- 粘贴题目 → 解析 → 分步讲解 + 3D 图示
-- 覆盖立体几何、导数、圆锥曲线、排列组合与部分物理题
-- 解析优先走本地引擎，AI 为可选增强；认不出的形状明确提示，不静默画错
-- **怎么验证**：输入「正方体棱长为 2，求体对角线长度」，应得到 `2√3` 与分步推导
-
-### 知识讲解（`#/teach`）
-
-- 按教材章节浏览知识点与例题
-- 物理部分含必修第三册电学内容（欧姆定律、闭合电路、多用电表）
-- **怎么验证**：进入物理 → 必修第三册 → 欧姆定律，能看到例题与讲解
-
-### 3D 探索台（`#/explore`）
-
-- 手动旋转、缩放几何体，观察棱、面、对角线与夹角
-- 动画系统基于自研 IR：AI 只产出结构化描述，渲染前过校验闸门
-- **怎么验证**：打开探索台，拖动应能旋转模型且无控制台报错
+- 搜题解题、知识讲解、3D 探索台
+- Three.js / React Three Fiber / drei 及其全部引擎代码
+- 账号、订阅、服务端、PPT 导出
 
 ---
 
-## 规划中的功能
+## 素材标准（不可违反）
 
-| 功能 | 说明 | 阶段 |
-|---|---|---|
-| 语文作文素材 | 首页展示人物实例与金句，按新高考方向分类；**每条须联网核实权威来源** | P1 |
-| 英语精讲 | 阅读 C/D 篇、七选五、完形、语法填空；带结果缓存与生词本 | P2 |
-| 安卓 APK | Capacitor 套壳，本地打包侧载 | P0 |
+1. 人物事迹与名言**必须**联网找到 A 级权威来源：
+   新华社、人民日报、央视、中国政府网、教育部、两院官网、正式出版传记年谱
+2. 百科、知乎、公众号、素材网站只能当检索线索，**不作依据**
+3. 每条素材必须带 `sources[]`（标题 / URL / 发布方 / 核实日期）与 `verified`
+4. 引语须为原文；查不到原始出处的名言**直接弃用**，不得凭记忆补写
+5. 只展示 `verified: true` 的素材
 
-**暂不做**：iOS（需 macOS）、账号体系、推送通知、会员与支付。
+详见 `docs/DECISIONS.md` D4。
+
+---
+
+## 怎么用
+
+打开首页看今日素材，点方向标签进素材库筛选，写作文时按主题翻。
+
+| 页面 | 路径 |
+|---|---|
+| 首页 | `#/` |
+| 素材库 | `#/materials` |
+| 旧链接 | `#/search` `#/teach` `#/explore` 会兜底回首页 |
 
 ---
 
@@ -75,7 +74,7 @@ minSdk 24 / Android 7.0+）。调试签名，可直接侧载，不需要上架�
 | Node | v22.22.2 |
 | npm | 10.9.7 |
 | JDK | **21.0.2** — `D:\dev-tools\jdk\jdk-21.0.2` |
-| Android SDK | `D:\dev-tools\android-sdk`（platform 36、build-tools 36.0.0、platform-tools） |
+| Android SDK | `D:\dev-tools\android-sdk`（platform 36、build-tools 36.0.0） |
 | 开发地址 | http://localhost:5173/ |
 
 **注意**：Capacitor 8 要求 **Java 21**，JDK 17 会在 `compileDebugJavaWithJavac` 报
@@ -87,12 +86,10 @@ minSdk 24 / Android 7.0+）。调试签名，可直接侧载，不需要上架�
 
 ```bash
 npm install
-npm run dev        # 开发，http://localhost:5173/
+npm run dev        # http://localhost:5173/
 npm run build      # 生产构建到 dist/
 npm test           # 单元测试
 ```
-
-路由使用 hash 模式，地址形如 `/#/search`。
 
 ### 打安卓 APK
 
@@ -108,8 +105,10 @@ export ANDROID_HOME="D:/dev-tools/android-sdk"
 # 产物：android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Gradle 分发源已改为腾讯云镜像（`android/gradle/wrapper/gradle-wrapper.properties`），
-官方 `services.gradle.org` 在本机 10 秒即超时。
+Gradle 分发源已改为腾讯云镜像（`android/gradle/wrapper/gradle-wrapper.properties`）。
+
+**坑**：`npx cap sync android` 在清理旧资源时可能报 safe-delete 错误，但资源仍会复制；
+打完包务必核对 `assets/public/index.html` 的时间戳。
 
 ---
 
@@ -117,26 +116,29 @@ Gradle 分发源已改为腾讯云镜像（`android/gradle/wrapper/gradle-wrappe
 
 ```
 src/
-├── pages/            SearchPage / TeachPage / ExplorePage / WorkspacePage
-├── engines/          解题引擎（本地计算、物理、证明、逻辑 IR）
-│   └── animationIR/  动画 IR：schema / validate / physicsGate / expr / clock
-├── features/         3D 画布、控制面板、测量工具、动画渲染器
-├── components/       讲解面板、步骤卡、导航
-├── contexts/         本地会话 stub、工作区、主题
-├── data/             课程与物理知识内容
-└── services/         拍照 OCR 等可选服务
+├── App.jsx                路由：/ 与 /materials
+├── index.css              主题变量（底色 #f4f5f3 / 强调 #245a52）
+├── pages/
+│   ├── HomePage.jsx       首页：今日素材 + 换一批 + 方向入口
+│   └── MaterialsPage.jsx  素材库：按方向筛选
+├── components/            导航、Logo、错误边界
+├── contexts/ThemeContext  固定浅色主题
+├── data/composition/      topics.js / characters.json / quotes.json
+├── services/image.js      图片压缩（保留自旧拍照链路）
+└── layouts/PageLayout     布局与滚动
 docs/
-├── task-cards.md     自用化改造任务卡（执行依据）
-├── ANIMATION-SYSTEM-DESIGN.md
-└── CHANGELOG.md
+├── task-cards.md          任务卡（T17 记录本次转型）
+├── DECISIONS.md           决策与踩坑（D6 为本次移除）
+├── CHANGELOG.md           更新日志
+└── AI-CONTEXT.md          AI 助手用的源码地图
 ```
 
 ---
 
 ## 数据与隐私
 
-- 历史与设置存浏览器 localStorage，清缓存会丢失
-- AI 功能（规划中）使用自己的 API Key，**只存本机，绝不提交进仓库**
+- 素材内置在应用包内，不联网、不上传
+- 没有账号、没有历史记录、没有 API Key
 - 仓库内 `.env.local` 含本机配置，不读取、不复制、不写入文档
 
 ---
@@ -145,7 +147,7 @@ docs/
 
 | 文件 | 作用 |
 |---|---|
-| `docs/task-cards.md` | 16 张任务卡与验收标准，改造按它推进 |
-| `docs/ANIMATION-SYSTEM-DESIGN.md` | 动画 IR 分层设计 |
-| `docs/CHANGELOG.md` | 开发记录 |
-| `AGENTS.md` | 给 AI 助手的工程约定 |
+| `docs/task-cards.md` | 任务卡与验收标准 |
+| `docs/DECISIONS.md` | 决策记录（D6：移除数理功能） |
+| `docs/CHANGELOG.md` | 更新日志 |
+| `docs/AI-CONTEXT.md` | 给 AI 助手的源码地图 |

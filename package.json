@@ -1,7 +1,7 @@
 {
   "name": "geometry-3d-learning",
   "version": "2.0.0",
-  "description": "个人自用学习工具：数理搜题讲解、3D 可视化、语文作文素材、英语精讲",
+  "description": "个人自用的语文作文素材工具：按新高考方向分类的人物实例与金句",
   "type": "module",
   "scripts": {
     "dev": "vite",
