@@ -9,12 +9,12 @@
 |---|---|
 | 形态 | Web（Vite 构建）+ 安卓 APK（Capacitor 套壳） |
 | 数据 | 纯本地，素材内置在应用包里 |
-| 当前版本 | **v2.0.0**（未变更，待定） |
+| 当前版本 | **v3.0.0** |
 | 仓库 | https://github.com/jinjiqiannian/geometry-3d-learning |
 | 主分支 | `feat/scene-ir-gate` |
 
-> v1.x 是面向公众的数理学习产品，v2.0.0 起转为个人自用。
-> **2026-11-29 进一步收窄：移除搜题、教学、3D 探索，只保留语文素材。**
+> v1.x 是面向公众的数理学习产品；v2.0.0 转为个人自用。
+> **v3.0.0 进一步收窄：移除搜题、教学、3D 探索，只保留语文素材。**
 > 删除前的完整代码保存在标签 `before-remove-math`（`51a9b84`）。
 > 原因见 [`docs/DECISIONS.md`](docs/DECISIONS.md) D6。
 
