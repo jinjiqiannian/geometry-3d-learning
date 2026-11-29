@@ -408,5 +408,351 @@
         "checkedAt": "2026-11-25"
       }
     ]
+  },
+  {
+    "id": "nan-rendong",
+    "name": "南仁东",
+    "era": "当代",
+    "field": "天文",
+    "summary": "“中国天眼”（FAST）的发起者和奠基人。",
+    "facts": [
+      "他是“中国天眼”500 米口径球面射电望远镜工程（FAST）的发起者和奠基人。",
+      "他主导提出利用贵州喀斯特洼地作为望远镜台址，从论证立项到选址建设历时 22 年。",
+      "2017 年 11 月，中宣部追授他“时代楷模”荣誉称号。"
+    ],
+    "mainTopic": "exploration-imagination",
+    "topics": [
+      "inheritance-innovation",
+      "persistence"
+    ],
+    "usableAs": "写「仰望星空与脚踏实地」「一件事做一辈子」「从零到一」时用。22 年这个跨度是核心论据。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "中宣部追授南仁东“时代楷模”荣誉称号",
+        "publisher": "新华网",
+        "url": "http://news.xinhuanet.com/politics/2017-11/17/c_1121972443.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "南仁东是我国著名天文学家，是国家重大科技基础设施建设项目——“中国天眼”500米口径球面射电望远镜工程（简称FAST）的发起者和奠基人。他主导提出利用我国贵州省喀斯特洼地作为望远镜台址，从论证立项到选址建设历时22…"
+      }
+    ]
+  },
+  {
+    "id": "china-space-station",
+    "name": "中国空间站",
+    "era": "当代",
+    "field": "航天",
+    "summary": "中国自主建造的载人空间站。",
+    "facts": [
+      "2023 年 2 月 10 日，中国空间站全面建成后航天员首次出舱，作业约 7 小时，出舱范围首次覆盖空间站三舱。",
+      "2025 年 5 月 22 日，神舟二十号乘组首次从天和核心舱节点舱出舱。",
+      "这是空间站全面建成后，中国航天员首次从节点舱出舱。"
+    ],
+    "mainTopic": "exploration-imagination",
+    "topics": [
+      "cooperation-competition",
+      "youth-responsibility"
+    ],
+    "usableAs": "写「探索未知」「系统工程与协作」「把不可能变成日常」时用。注意落点：出舱已是“日常任务”，这本身就是成就。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "中国空间站全面建成后航天员首次出舱活动看点",
+        "publisher": "中国政府网",
+        "url": "https://www.gov.cn/xinwen/2023-02/10/content_5741029.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "出舱作业时间约7小时，出舱范围首次覆盖空间站三舱，航天员首次手持大体积的脚限位器和舱外操作台…2月10日0时16分，经过约7小时…"
+      },
+      {
+        "title": "中国空间站建成后航天员首次从核心舱节点舱出舱",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/tech/20250522/b36fc39e04ac41f6b8a2e1333e748b04/c.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "神舟二十号乘组指令长陈冬22日在乘组首次出舱活动中，率先从天和核心舱节点舱出舱。这是空间站全面建成后，中国航天员首次从天和核心舱节点舱出舱。"
+      }
+    ]
+  },
+  {
+    "id": "jiaolong",
+    "name": "蛟龙号",
+    "era": "当代",
+    "field": "深海探测",
+    "summary": "中国自行设计、自主集成研制的载人潜水器。",
+    "facts": [
+      "2017 年 6 月 13 日，“蛟龙”号完成中国大洋 38 航次最后一潜，也是自 2013 年开展试验性应用航次以来的第 101 潜。",
+      "它先后在南海、东太平洋多金属结核勘探区、西太平洋海山结壳勘探区、西南印度洋脊等海域下潜。",
+      "2012 年 6 月，“蛟龙”号在马里亚纳海沟完成 7000 米级海试。"
+    ],
+    "mainTopic": "exploration-imagination",
+    "topics": [
+      "persistence",
+      "cooperation-competition"
+    ],
+    "usableAs": "写「向未知处走」「把实验室搬到海底」「积累 101 次」时用。101 潜比单次纪录更能说明“常态化探索”。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "“蛟龙”号有多牛？6大能力在试验性应用中呈现",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/politics/2017-06/13/c_1121137660.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "“蛟龙”号载人潜水器13日在西太平洋雅浦海沟完成中国大洋38航次最后一潜，这也是“蛟龙”号自2013年开展试验性应用航次以来的第101潜和“收官之潜”。"
+      },
+      {
+        "title": "“蛟龙号”7000米级海试",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/jiadian/zt/index22.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "“蛟龙”号勇破7000米深度纪实；“蛟龙”6月马里亚纳海沟挑战7000米级深海。"
+      }
+    ]
+  },
+  {
+    "id": "kunlun-station",
+    "name": "南极昆仑站",
+    "era": "当代",
+    "field": "极地科考",
+    "summary": "中国在南极内陆冰盖最高点建立的科考站。",
+    "facts": [
+      "昆仑站位于南极内陆冰盖最高点冰穹 A 地区，海拔 4087 米。",
+      "极夜期间，那里有无人值守的天文观测设备在运行。",
+      "中国第 35 次南极科考队曾在昆仑站天文区安装、调试和维护天文观测设备。"
+    ],
+    "mainTopic": "exploration-imagination",
+    "topics": [
+      "persistence",
+      "tech-humanity"
+    ],
+    "usableAs": "写「到最远的地方去」「极端环境里的坚持」「把观测站建在冰盖之巅」时用。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "震撼！在南极“冰盖之巅”仰望苍穹",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/tech/20240410/090afb716879451c9de18025f0939e80/c.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "海拔4087米的昆仑站位于南极内陆冰盖的最高点冰穹A地区。在极夜期间，无人值守的近…"
+      },
+      {
+        "title": "南极冰盖之巅天文观测探秘",
+        "publisher": "央广网（新华社稿）",
+        "url": "http://m.cnr.cn/news/20190121/t20190121_524488604.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "中国第35次南极科考队昆仑队队员在昆仑站天文区安装、调试和维护天文台址监测设备和天文观测设备。"
+      }
+    ]
+  },
+  {
+    "id": "saihanba",
+    "name": "塞罕坝",
+    "era": "当代",
+    "field": "生态建设",
+    "summary": "三代人接力，把荒原变成百万亩人工林海。",
+    "facts": [
+      "塞罕坝机械林场是目前世界上最大的人工林场。",
+      "三代人接力，把“黄沙遮天日，飞鸟无栖树”的荒原变成百万亩林海。",
+      "1964 年，塞罕坝开创国内机械栽植针叶林的先河，成活率达到 90% 以上。",
+      "有林地面积由建场初期的 24 万亩增加到 115.1 万亩。"
+    ],
+    "mainTopic": "individual-collective",
+    "topics": [
+      "persistence",
+      "inheritance-innovation"
+    ],
+    "usableAs": "写「集体接力」「长期主义」「把一件事交给三代人」时用。24 万亩到 115.1 万亩是可引用的量化对比。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "塞罕坝：二次创业再出发 书写新时代绿色答卷",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/local/20260604/913d731b97744f2a92e02e09f279cf6b/c.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "河北省塞罕坝机械林场是目前世界上最大的人工林场，三代人接力铸就荒原变林海的绿色…"
+      },
+      {
+        "title": "荒原→林海！60多年三代人在这里创下奇迹",
+        "publisher": "央视新闻",
+        "url": "https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=14540459864943123733",
+        "checkedAt": "2026-11-29",
+        "excerpt": "1964年，塞罕坝开创国内机械栽植针叶林的先河，成活率达到了90%以上…林场的有林地面积，由建场初期的24万亩，增加到115.1万亩。"
+      }
+    ]
+  },
+  {
+    "id": "china-medical-teams",
+    "name": "中国援外医疗队",
+    "era": "当代",
+    "field": "医疗援助",
+    "summary": "60 年间向 76 个国家和地区派遣的医疗队伍。",
+    "facts": [
+      "过去 60 年，中国累计向 76 个国家和地区派遣医疗队员 3 万人次，诊治患者超过 2.9 亿人次。",
+      "2023 年 12 月 29 日，中国援外医疗队派遣 60 周年纪念暨表彰大会在北京举行。",
+      "医疗队员近一半在偏远艰苦地区工作。"
+    ],
+    "mainTopic": "individual-collective",
+    "topics": [
+      "cooperation-competition",
+      "ordinary-greatness"
+    ],
+    "usableAs": "写「个体与国家的形象」「跨越国界的善意」「把专业带到最缺人的地方」时用。2.9 亿人次是最硬的量化事实。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "中国援外医疗队60年来诊治患者超2.9亿人次",
+        "publisher": "中国政府网",
+        "url": "https://www.gov.cn/lianbo/bumen/202305/content_6883608.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "过去60年来，中国累计向包括非洲、亚洲国家在内的76个国家和地区派遣医疗队员3万人次，诊治患者超过2.9亿人次。"
+      },
+      {
+        "title": "中国援外医疗队：用仁心仁术书写大爱与担当",
+        "publisher": "国防部网",
+        "url": "http://www.mod.gov.cn/gfbw/gfjy_index/xjdx/16260232.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "远赴他乡救治患者，近一半在偏远艰苦地区…"
+      },
+      {
+        "title": "守望相助60年——与非洲携手共命运的中国援非医疗队",
+        "publisher": "中国军网",
+        "url": "https://www.81.cn/ss_208539/16277117.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "2023年12月29日，中国援外医疗队派遣60周年纪念暨表彰大会在北京举行。"
+      }
+    ]
+  },
+  {
+    "id": "wang-jin",
+    "name": "王津",
+    "era": "当代",
+    "field": "文物修复",
+    "summary": "故宫古钟表修复师，国家级非遗第三代传承人。",
+    "facts": [
+      "1977 年，王津到故宫博物院从事文物钟表修复与保护工作。",
+      "44 年来，他修复的各类文物钟表有 300 多件。",
+      "故宫钟表修复技艺已延续 300 多年，是唯一在故宫延续下来、没有断层的非物质文化遗产。",
+      "他是这项国家级非遗的第三代传承人。"
+    ],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "inheritance-innovation",
+      "persistence"
+    ],
+    "usableAs": "写「择一事终一生」「手艺的传承」「慢工出细活」时用。300 多件、44 年、300 多年三个数字可以层层递进。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "传承300多年的修复技艺让古钟表“复活”",
+        "publisher": "新华网",
+        "url": "https://www.xinhuanet.com/2021-01/20/c_1127002627.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "1977年，王津来到故宫博物院从事文物钟表修复与保护工作…44年来，王津修复的各类文物钟表有300多件…王津正是这项国家级非遗的第三代传承人。"
+      }
+    ]
+  },
+  {
+    "id": "chang-shuhong",
+    "name": "常书鸿",
+    "era": "现代",
+    "field": "敦煌保护",
+    "summary": "一生致力于敦煌研究和保护，被称为“敦煌守护神”。",
+    "facts": [
+      "他一生致力于敦煌研究和保护，被人们称为“敦煌守护神”。",
+      "1949 年敦煌解放，他跑上九层大佛殿敲响古钟。",
+      "2024 年是他诞辰 120 周年，浙江省博物馆举办纪念展。"
+    ],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "inheritance-innovation",
+      "ordinary-greatness"
+    ],
+    "usableAs": "写「守护的起点」「一个人与一座石窟」「把一生押在一件事上」时用。可与樊锦诗形成“两代人”的对照。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "记者手记：中国航天的力量",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/mil/2016-10/17/c_129325343_2.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "1949年敦煌解放，常书鸿兴奋地跑上九层高的大佛殿敲响古钟…一生致力于敦煌研究和保护的他，被人们称为“敦煌守护神”。"
+      },
+      {
+        "title": "“敦煌守护神”今又“回乡” 浙博举办常书鸿纪念展",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/shuhua/20240930/ce007c2aa700481f818c273124c797a0/c.html",
+        "checkedAt": "2026-11-29",
+        "excerpt": "9月29日上午，“大漠飞鸿——常书鸿诞辰120周年纪念展”在浙江省博物馆孤山馆区西湖…"
+      }
+    ]
+  },
+  {
+    "id": "wang-xuan",
+    "name": "王选",
+    "era": "当代",
+    "field": "计算机",
+    "summary": "汉字信息处理与激光照排技术的发明人。",
+    "facts": [
+      "他是汉字信息处理与激光照排技术的发明人，引领我国出版印刷业迎来“电与光”的技术革命。",
+      "该技术被公认为毕昇发明活字印刷之后的又一次印刷革命。",
+      "他不喜欢“当代毕昇”的称呼，反复声明“这是集体荣誉，不是一人之功”。"
+    ],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "inheritance-innovation",
+      "critical-thinking"
+    ],
+    "usableAs": "写「技术如何改变日常」「把功劳让出去」「传统与新技术」时用。最后一条事实最适合写“谦逊与集体”。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": false,
+    "sources": [
+      {
+        "title": "计算机“接纳”汉字，永远要感谢一个光辉的名字",
+        "publisher": "新华网",
+        "url": "http://www.xinhuanet.com/politics/2019-11/01/c_1125180159.htm",
+        "checkedAt": "2026-11-29",
+        "excerpt": "他不喜欢别人称他“汉字激光照排之父”“当代毕昇”，反复声明“这是集体荣誉，不是一人之功”。"
+      },
+      {
+        "title": "数字阅读背后藏着他的“光与电”",
+        "publisher": "新华网",
+        "url": "https://app.xinhuanet.com/news/article.html?articleId=cebe3e457f747c2b2363a81be36102ce",
+        "checkedAt": "2026-11-29",
+        "excerpt": "王选是汉字信息处理与激光照排技术的发明人，引领我国出版印刷业迎来电与光的技术革命。该技术被公认为毕昇发明…"
+      }
+    ]
   }
 ]
