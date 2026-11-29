@@ -1,190 +1,104 @@
-# 几何维度开发工作流
+# 即懂 · 语文素材工具 — 开发约定
 
-## 🎯 核心目标
-为初中学生提供3D交互式几何学习平台，帮助理解空间几何概念。
+## 项目是什么
 
----
+个人自用的**语文作文素材工具**：按新高考方向分类的人物实例与金句。
+打开即看今日素材，写作文时按主题翻素材库。
 
-## 🛠️ 技术栈
+- 仓库：`E:\geometry-3d-learning`
+- 分支：`feat/scene-ir-gate`（唯一分支）
+- 版本：`3.0.0`
+- 形态：Web（Vite）+ 安卓 APK（Capacitor 8）
 
-### 前端
-- **框架**: React 19 + Vite 8
-- **状态管理**: React Context (WorkspaceContext, ThemeContext, SubscriptionContext)
-- **路由**: React Router DOM 7
-- **3D渲染**: Three.js + @react-three/fiber + @react-three/drei
-- **样式**: CSS Modules + CSS Variables (主题切换)
-- **测试**: Vitest + @testing-library/react
+**历史**：v1.x 是数理学习产品，v2.0.0 转自用，v3.0.0 移除搜题/教学/3D，
+只保留语文素材。删除前的完整代码在标签 `before-remove-math`。
 
-### 后端
-- **框架**: Node.js + Express + TypeScript
-- **数据库**: Supabase (PostgreSQL)
-- **支付**: Stripe
-- **部署**: Vercel (前端) + Railway (后端)
+## 技术栈
 
-### AI集成
-- **本地计算引擎**: calculationEngine.js (数学公式计算)
-- **题目解析**: problemParser.js (自然语言解析)
-- **步骤生成**: explanationEngine.js (AI + 本地双引擎)
-- **API支持**: OpenAI / DeepSeek (可配置API Key)
+| 层 | 选型 |
+|---|---|
+| 前端 | React 19 + Vite 8，hash 路由 |
+| 路由 | React Router DOM 7 |
+| 样式 | 原生 CSS + CSS 变量（`src/index.css`） |
+| 测试 | Vitest + Testing Library（1 文件 / 5 用例） |
+| 安卓 | Capacitor 8.6.2，JDK 21 + Android SDK 36 |
+| 数据 | 素材内置在应用包内，无后端、无账号、无网络请求 |
 
----
+**没有**：Three.js、服务端、数据库、登录、支付、AI 调用。
 
-## 📁 核心文件结构
+## 目录
 
 ```
 src/
-├── components/          # UI组件
-│   ├── AnswerPanel.jsx      # 答案展示面板
-│   ├── ExplanationPanel.jsx # 解题步骤面板
-│   ├── GeometryMiniControls.jsx # 3D控制按钮
-│   └── StepCard.jsx         # 步骤卡片
-├── engines/             # 核心引擎
-│   ├── calculationEngine.js # 数学计算引擎(替代模板)
-│   ├── explanationEngine.js # 解题步骤生成
-│   ├── problemParser.js     # 题目解析器
-│   └── geometryEngine.js    # 3D几何引擎
-├── features/            # 功能模块
-│   └── solid-geometry/      # 立体几何功能
-│       ├── Canvas3D.jsx     # 3D画布
-│       ├── ControlPanel.jsx # 控制面板
-│       └── MeasureTool.jsx  # 测量工具
-├── pages/               # 页面
-│   ├── WorkspacePage.jsx    # 工作台(核心)
-│   ├── LandingPage.jsx      # 首页
-│   └── HistoryPage.jsx      # 历史记录
-└── contexts/            # 上下文
-    └── WorkspaceContext.jsx # 工作台状态管理
+├── App.jsx                路由：/ 与 /materials
+├── index.css              主题变量
+├── pages/
+│   ├── HomePage.jsx       今日素材 + 换一批 + 方向入口
+│   └── MaterialsPage.jsx  按方向筛选
+├── components/            导航、Logo、错误边界
+├── contexts/ThemeContext  固定浅色主题
+├── data/composition/      topics.js / characters.json / quotes.json
+├── services/image.js      图片压缩（历史保留）
+└── layouts/PageLayout     布局与滚动
+docs/
+├── task-cards.md          任务卡
+├── DECISIONS.md           决策与踩坑
+├── CHANGELOG.md           更新日志
+├── AI-CONTEXT.md          AI 源码地图
+└── archive/               历史设计文档（动画、几何架构、迁移指南）
 ```
 
----
+## 硬约束
 
-## 🔧 关键引擎说明
+1. **素材内容不得凭记忆生成。** 人物事迹与名言必须有 A 级权威来源
+   （新华社、人民日报、央视、政府网、教育部、两院官网、正式出版传记年谱），
+   带 `sources[]` 与 `verified`。查不到原文出处的名言直接弃用。
+2. **不新增、不改写素材内容**，除非用户明确要求并提供来源。
+3. 只展示 `verified: true` 的素材。
+4. 数据纯本地，不引入后端、账号、云同步。
+5. 深色模式已下线，`ThemeContext.toggleTheme` 是空函数，不要恢复入口。
 
-### calculationEngine.js
-- **作用**: 根据几何体类型和参数，动态生成解题步骤和答案
-- **支持几何体**: cube, cuboid, pyramid, prism, cylinder, cone, sphere, frustum
-- **支持题型**: volume(体积), surface(表面积), lateral(侧面积), diagonal(对角线), angle(角度)
-- **公式标准**: 使用教材通用公式(如V=⅓S底h)，而非数值代入式
+## 界面规范
 
-### problemParser.js
-- **作用**: 解析自然语言题目，提取几何体类型、尺寸、参数
-- **输入**: 题目文本(如"正方体棱长为2，求体对角线长度")
-- **输出**: 结构化数据{type, size, params, questionType}
+- 底色 `#f4f5f3`，卡片 `#ffffff`、16px 圆角
+- 强调色 `#245a52`，正文 `#1d2422`
+- 触控目标不小于 44px
+- 移动端优先，禁止横向溢出
 
-### explanationEngine.js
-- **作用**: 生成解题步骤
-- **策略**: AI优先(API Key可用时)，本地计算引擎作为降级
-- **步骤结构**: 核心思路 → 分步解析 → 公式应用 → 计算过程 → 结论
+## 编码规范
 
----
+- 函数组件 + Hooks；可选链与空值合并防空指针
+- CSS 用变量，不用 `!important`
+- 复杂逻辑抽到独立文件
+- 提交前缀：`feat` / `fix` / `refactor` / `docs` / `style` / `chore`
 
-## ⚠️ 已知问题与解决方案
-
-### 问题1: 步骤全错/解析失败
-**原因**: `generateLocalSteps`被调用两次，第二次使用错误数据覆盖正确结果
-**解决方案**: 将步骤生成与后续操作(recordUsage/保存历史)分开，确保步骤生成成功后不会被后续错误覆盖
-
-### 问题2: 答案不完整
-**原因**: 结论步骤缺少具体数值答案
-**解决方案**: 在calculationEngine.js的solve函数中，确保每个problemType都返回明确的answer值
-
-### 问题3: 公式显示错误
-**原因**: 使用数值代入式而非教材通用公式
-**解决方案**: 在步骤中使用`formula`字段存储教材公式，AnswerPanel优先读取该字段
-
-### 问题4: 数学符号显示问题
-**解决方案**: 使用Unicode数学符号(π, √, ², ³, ⅓)
-
-### 问题5: 3D视图未高亮关键线和夹角
-**解决方案**: 在解析成功后，根据parsedData.highlightLines设置customLines和visibleLines
-
----
-
-## 📐 编码规范
-
-### JavaScript/React
-- 使用函数组件 + Hooks
-- 使用可选链(?. )和空值合并(??)防止空指针
-- 避免直接修改state，使用setState回调
-- 复杂逻辑提取到自定义hooks或引擎文件
-
-### CSS
-- 使用CSS Variables定义主题颜色
-- 优先使用Flexbox/Grid布局
-- 移动端优先设计(min-width: 390px)
-- 禁止使用!important
-
-### 提交规范
-- feat: 新功能
-- fix: Bug修复
-- refactor: 重构
-- docs: 文档
-- style: 样式
-
----
-
-## 🎯 开发优先级
-
-### P0 - 核心功能
-- 题目解析正确率
-- 解题步骤正确性
-- 3D视图可视化
-
-### P1 - 用户体验
-- 答案与解析对应
-- 深色模式显示优化
-- 交互按钮稳定性
-
-### P2 - 辅助功能
-- 教师模式
-- PPT导出
-- 错题本
-
-### P3 - 低优先级
-- 炫酷特效
-- 复杂设置
-- 小众功能
-
----
-
-## 🧪 测试标准
-
-### 单元测试
-- engines/目录下所有引擎文件
-- 测试覆盖率 ≥ 80%
-
-### 功能测试
-- 每种几何体类型至少2个测试用例
-- 每种题型至少1个测试用例
-
-### 视觉测试
-- Desktop / Tablet / Mobile 三端检查
-- 深色模式检查
-
----
-
-## 🚀 快速开始
+## 构建与验证
 
 ```bash
-# 安装依赖
 npm install
-
-# 启动开发服务器
-npm run dev
-
-# 运行测试
-npm run test
-
-# 构建生产版本
+npm run dev        # http://localhost:5173/
 npm run build
+npm test
 ```
 
----
+每完成一个改动：`npm test` + `npm run build` 全绿才算完成。
 
-## 📝 注意事项
+### 打 APK
 
-1. 修改引擎文件前，先查看相关测试文件
-2. 涉及数据库修改必须先询问
-3. 引入新依赖必须先评估
-4. 超过10个文件修改必须先询问
-5. 保持代码简洁，避免过度抽象
+```bash
+npm run build
+npx cap sync android
+cd android
+export JAVA_HOME="D:/dev-tools/jdk/jdk-21.0.2"
+export ANDROID_HOME="D:/dev-tools/android-sdk"
+./gradlew.bat assembleDebug
+```
+
+## 已知坑
+
+- `npx cap sync android` 清理旧资源时可能报 safe-delete 错误，但资源仍会复制；
+  打完包必须核对 `assets/public/index.html` 的时间戳。
+- Capacitor 8 要求 **Java 21**，JDK 17 会报「无效的源发行版: 21」。
+- Gradle 官方源在本机 10 秒超时，已改用腾讯云镜像。
+- `.gitignore` 的 `/archive/` 只匹配顶层；`docs/archive/` 需要入库，不要写成 `archive/`。
+- CSS 同特异性规则后者覆盖前者，改布局时注意顺序。

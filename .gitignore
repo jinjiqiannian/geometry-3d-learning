@@ -9,7 +9,9 @@
 .env.test.local
 .idea/
 .vscode/
-archive/
+# 只忽略顶层 archive/（exammind 旧版留档）；
+# docs/archive/ 是历史设计文档，需要入库，所以这里必须带前导斜杠。
+/archive/
 dist
 npm-debug.log*
 server/.env
@@ -32,9 +34,8 @@ workout-logger/
 .workbuddy-ai/
 
 # AI 助手的计划草稿与历史归档：属于工作过程，不是项目源码，不入库。
-# 注意第 12 行的 `archive/` 规则会匹配任意层级，已足够忽略 .claude/archive/；
-# 之前为跟踪它加的否定规则已随自用化一并移除。
 .claude/plans/
+.claude/archive/
 
 # ── Capacitor / Android ──
 # 构建产物与本机路径不入库；android/ 源工程本身要入库，便于换机后重建

@@ -130,7 +130,8 @@ docs/
 ├── task-cards.md          任务卡（T17 记录本次转型）
 ├── DECISIONS.md           决策与踩坑（D6 为本次移除）
 ├── CHANGELOG.md           更新日志
-└── AI-CONTEXT.md          AI 助手用的源码地图
+├── AI-CONTEXT.md          AI 助手用的源码地图
+└── archive/               历史设计文档（动画、几何架构、迁移指南）
 ```
 
 ---
