@@ -1,25 +1,15 @@
 /* ═══════════════════════════════════════════════════════
-   PageLayout — Page wrapper with global nav
+   PageLayout — 页面外壳
+   页面高度由内容决定，滚动交给文档本身。
+   这里不再锁视口（height:100dvh / overflow:hidden 已移除），
+   否则内容会被裁掉、手机上无法滚动。
    ═══════════════════════════════════════════════════════ */
 
 .page-layout {
-  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg-base);
-}
-
-/* ── Dark: 全局底色 → deep navy ── */
-[data-theme="dark"] .page-layout {
-  background: var(--bg-deep, #0E1830);
-}
-
-/* 非首页：锁死视口高度，顶栏不随内容滚走 */
-.page-layout:not(.page-layout--facade) {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
 }
 
 .page-main {
@@ -28,102 +18,16 @@
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  min-height: 0;
-}
-
-.page-layout:not(.page-layout--facade) .page-main {
-  overflow: hidden;
-}
-
-/* 首页：整页可向下滚动浏览介绍，不锁视口 */
-.page-layout--facade {
-  height: auto;
-  min-height: 100dvh;
-  overflow: visible;
-}
-
-.page-layout--facade .page-main {
-  overflow: visible;
-  flex: 1 0 auto;
-  min-height: auto;
-}
-
-/* 首页关闭通用入场上浮：改由 LandingPage.css 自编排分级入场
-   （nav → 标题 → 两卡依次错开）。两层动画叠加会发糊。 */
-.page-layout--facade .page-transition {
-  animation: none;
-  overflow: visible;
-  flex: 1 0 auto;
-  min-height: auto;
-  height: auto;
-}
-
-/* 移动端：放开整页滚动（桌面仍锁视口做左右分栏） */
-@media (max-width: 767px) {
-  /* 让文档自然增高，由 body 滚动；100% 高度链会让 WebView 里的滚动失效 */
-  html:not(.is-landing),
-  body:not(.is-landing) {
-    height: auto;
-    min-height: 100%;
-  }
-
-  .page-layout:not(.page-layout--facade) {
-    height: auto;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: visible;
-    padding-bottom: 0;
-  }
-
-  .page-layout:not(.page-layout--facade) .page-main,
-  .page-layout:not(.page-layout--facade) .page-transition {
-    overflow: visible;
-    flex: 1 0 auto;
-    min-height: 0;
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .page-layout:not(.page-layout--facade) .page-transition {
-    padding-bottom: 0; /* 只给 page-main 留底栏，避免双倍空白 */
-  }
-}
-
-/* 横屏解题：重新锁视口，才能左右分栏滚动讲解 */
-@media (max-width: 900px) and (orientation: landscape) {
-  .page-layout:not(.page-layout--facade):has(.workspace-page--solving) {
-    height: 100dvh;
-    overflow: hidden;
-  }
-
-  .page-layout:not(.page-layout--facade):has(.workspace-page--solving) .page-main,
-  .page-layout:not(.page-layout--facade):has(.workspace-page--solving) .page-transition {
-    overflow: hidden;
-    flex: 1;
-    min-height: 0;
-    height: 100%;
-    padding-bottom: 0;
-  }
 }
 
 /* ── Page transition — 淡入 + 上浮，0.34s 足够看出动势又不拖沓 ──
-   注意：transform 会让本层内 position:fixed 的元素改以它为参照。
-   模态框/底栏都在本层之外，层内的 fixed（分享 toast、旋转提示）只在
-   用户操作后出现，转场窗口内不可见，故用 translateY 不动 scale。 */
+   transform 会让本层内 position:fixed 的元素改以它为参照；
+   底栏在层外，故用 translateY 不动 scale。 */
 .page-transition {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 0;
   animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 只在桌面锁视口时裁切。
-   移动端若继承 overflow:hidden，整页内容会被裁掉且无法滚动
-   —— 这条规则曾写在移动端媒体查询之后，同特异性把 visible 覆盖了。 */
-@media (min-width: 768px) {
-  .page-layout:not(.page-layout--facade) .page-transition {
-    overflow: hidden;
-  }
 }
 
 @keyframes page-enter {
@@ -134,6 +38,13 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* 移动端：给固定底栏留出空间 */
+@media (max-width: 767px) {
+  .page-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 }
 
