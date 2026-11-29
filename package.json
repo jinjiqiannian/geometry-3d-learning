@@ -12,10 +12,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "keywords": [
-    "3D",
-    "geometry",
-    "learning",
-    "Three.js",
+    "语文",
+    "作文素材",
+    "人物实例",
+    "金句",
+    "新高考",
     "React"
   ],
   "author": "",
