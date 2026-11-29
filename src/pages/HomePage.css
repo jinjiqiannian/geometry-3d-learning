@@ -131,6 +131,33 @@
   color: var(--text-muted);
 }
 
+/* ── 审定后的三段内容 ── */
+.home-fitfor {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.home-thesis {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.home-demo {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-subtle);
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
 .home-chips {
   display: flex;
   flex-wrap: wrap;

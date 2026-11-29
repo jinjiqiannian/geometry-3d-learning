@@ -4,8 +4,14 @@
     "text": "此生命定，我是莫高窟守护人！",
     "author": "樊锦诗",
     "source": "新华网《敦煌的女儿们丨樊锦诗：“此生命定，我是莫高窟守护人！”》",
-    "topics": ["persistence", "inheritance-innovation", "ordinary-greatness"],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "persistence",
+      "inheritance-innovation",
+      "ordinary-greatness"
+    ],
     "usableAs": "写「择一事终一生」「把职业做成使命」时可直接引用。注意“此生命定”四个字的分量——它不是被动认命，而是主动选定。",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -21,8 +27,13 @@
     "text": "科研只能实事求是，不能明哲保身。",
     "author": "钟南山",
     "source": "人民网《钟南山院士：“科研只能实事求是，不能明哲保身”》",
-    "topics": ["critical-thinking", "tech-humanity"],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "critical-thinking",
+      "tech-humanity"
+    ],
     "usableAs": "写「独立思考」「专业精神」「说真话」时用。它比空喊“要勇敢”有力，因为把“实事求是”和“明哲保身”摆成了对立项——选择的代价被点明了。",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {

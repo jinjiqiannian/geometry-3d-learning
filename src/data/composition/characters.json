@@ -9,8 +9,17 @@
       "2025 年高考首日，她连续第 15 年送考。",
       "2025 年 5 月 27 日，她向中国国家博物馆无偿捐赠 5 件（套）日常使用实物。"
     ],
-    "topics": ["persistence", "youth-responsibility", "ordinary-greatness"],
+    "mainTopic": "adversity-persistence",
+    "topics": [
+      "persistence",
+      "youth-responsibility",
+      "ordinary-greatness"
+    ],
     "usableAs": "写「坚守」「平凡岗位上的不平凡」「教育改变命运」时，可用「连续 15 年送考」这个时间纵深作论据——它比任何形容词都更能说明坚持的重量。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -38,8 +47,17 @@
       "编号 8117 的小行星被命名为“袁隆平星”。",
       "2021 年 5 月 22 日逝世；2026 年 5 月 22 日为其逝世五周年纪念日。"
     ],
-    "topics": ["persistence", "inheritance-innovation", "tech-humanity"],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "persistence",
+      "inheritance-innovation",
+      "tech-humanity"
+    ],
     "usableAs": "写「把一件事做到极致」「科技与民生」「种子与根基」时可用。注意落点在“一稻济世，万家粮足”——他的价值不在奖项，而在解决了吃饭问题。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -66,8 +84,17 @@
       "她开创性地提出“数字敦煌”概念，尝试用数字化技术让莫高窟“容颜永驻”。",
       "她与同事加强对文物本体及其赋存环境的科学保护，探索形成一整套保护规范。"
     ],
-    "topics": ["inheritance-innovation", "persistence", "ordinary-greatness"],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "inheritance-innovation",
+      "persistence",
+      "ordinary-greatness"
+    ],
     "usableAs": "写「传承不是守旧」「用新技术守护旧东西」时最合适——“数字敦煌”正好反驳“传统与科技对立”的简单二分。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -89,8 +116,17 @@
       "2019 年 6 月因公殉职；2024 年 6 月，家乡举行活动纪念她殉职五周年。",
       "百坭村建有黄文秀先进事迹展览馆，村民至今仍称她“文秀书记”。"
     ],
-    "topics": ["youth-responsibility", "ordinary-greatness", "persistence"],
+    "mainTopic": "individual-collective",
+    "topics": [
+      "youth-responsibility",
+      "ordinary-greatness",
+      "persistence"
+    ],
     "usableAs": "写「青春的价值」「选择到祖国需要的地方去」时最有力。她是“名校毕业回基层”这一命题最典型的当代案例，落点可以放在“29 人中最年轻”这个细节上。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -118,8 +154,17 @@
       "他在开山岛坚守 32 年，2018 年倒在工作岗位上，用生命兑现“守岛就是守国”的诺言。",
       "2019 年被授予“人民楷模”国家荣誉称号。"
     ],
-    "topics": ["persistence", "ordinary-greatness", "youth-responsibility"],
+    "mainTopic": "adversity-persistence",
+    "topics": [
+      "persistence",
+      "ordinary-greatness",
+      "youth-responsibility"
+    ],
     "usableAs": "写「平凡与伟大」的首选素材。32 年这个数字本身就是论证——把“平凡岗位”和“不平凡”之间的桥直接搭好了，不需要再堆形容词。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -147,8 +192,17 @@
       "2024 年 11 月 24 日，她在天津逝世，享年 100 岁。",
       "她几乎捐出全部积蓄用于诗词教育与研究。"
     ],
-    "topics": ["aesthetics-life", "inheritance-innovation", "persistence"],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "aesthetics-life",
+      "inheritance-innovation",
+      "persistence"
+    ],
     "usableAs": "写「无用之用」「审美与生活」「把一生交给一件事」时用。她的价值不在“成功”，而在证明诗词这种看似无用的东西可以支撑一个人的一生。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -176,8 +230,17 @@
       "2017 年获国家最高科学技术奖，2019 年获“共和国勋章”。",
       "新华网报道称，她 50 多年来带领团队攻坚克难。"
     ],
-    "topics": ["tech-humanity", "persistence", "inheritance-innovation"],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "tech-humanity",
+      "persistence",
+      "inheritance-innovation"
+    ],
     "usableAs": "写「传统资源的现代转化」「科学精神」「冷板凳」时用。青蒿素出自古籍《肘后备急方》的启发，是“传承与创新”最硬的案例。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -205,8 +268,17 @@
       "“女排精神”在改革开放时期成为激励全国的精神符号。",
       "2026 年是里约奥运会夺冠十周年，冠军队成员回到校园传递女排精神。"
     ],
-    "topics": ["cooperation-competition", "persistence", "youth-responsibility"],
+    "mainTopic": "individual-collective",
+    "topics": [
+      "cooperation-competition",
+      "persistence",
+      "youth-responsibility"
+    ],
     "usableAs": "写「团队」「逆境翻盘」「个人与集体」时用。注意别只写“拼搏”，五连冠的关键是“团结协作”——把个人能力拧成一股绳，这才是它区别于个人英雄主义的地方。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -234,8 +306,17 @@
       "新华网报道称，他咏叹生命的文字在互联网时代再次拨动一代人的心弦。",
       "2024 年，他成为短视频平台最受欢迎的作家之一，相关视频累计增长 192%。"
     ],
-    "topics": ["setback-growth", "aesthetics-life", "persistence"],
+    "mainTopic": "adversity-persistence",
+    "topics": [
+      "setback-growth",
+      "aesthetics-life",
+      "persistence"
+    ],
     "usableAs": "写「苦难的意义」「如何与命运相处」时用。关键不是“他残疾了还写作”，而是他最终没有把苦难写成控诉，而写成了对生命的理解——这个转折才是立意所在。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -263,8 +344,17 @@
       "2015 年，他成为首位突破 10 秒大关的亚洲本土选手。",
       "2025 年 11 月，他在第十五届全运会完成最后一次百米比赛。"
     ],
-    "topics": ["setback-growth", "persistence", "youth-responsibility"],
+    "mainTopic": "adversity-persistence",
+    "topics": [
+      "setback-growth",
+      "persistence",
+      "youth-responsibility"
+    ],
     "usableAs": "写「突破极限」「先天条件与后天努力」时用。短跑长期被认为是亚洲人的弱项，他的意义不在于拿牌，而在于改写了“不可能”的定义——这个角度比“努力就有回报”更有说服力。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {
@@ -292,8 +382,17 @@
       "新冠肺炎疫情发生后，他提出存在“人传人”现象，强调严格防控。",
       "2020 年初，84 岁的他前往武汉，担任国家卫健委高级别专家组组长。"
     ],
-    "topics": ["critical-thinking", "youth-responsibility", "tech-humanity"],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "critical-thinking",
+      "youth-responsibility",
+      "tech-humanity"
+    ],
     "usableAs": "写「说真话的代价与价值」「专业判断与公众责任」时用。他的“敢”不是胆量，是建立在专业判断之上的——这一点常被忽略，却正是“独立思考”与“逞强”的分界线。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
     "verified": true,
     "sources": [
       {

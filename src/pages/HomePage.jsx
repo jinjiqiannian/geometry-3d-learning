@@ -76,12 +76,26 @@ export default function HomePage() {
             </span>
           </div>
           <h2 className="home-card-name">{character.name}</h2>
-          <p className="home-card-summary">{character.summary}</p>
-          <ul className="home-card-facts">
-            {character.facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
+          {character.reviewed === true ? (
+            <>
+              {character.fitFor && (
+                <p className="home-fitfor">{character.fitFor}</p>
+              )}
+              {character.thesis && (
+                <p className="home-thesis">{character.thesis}</p>
+              )}
+              {character.demo && <p className="home-demo">{character.demo}</p>}
+            </>
+          ) : (
+            <>
+              <p className="home-card-summary">{character.summary}</p>
+              <ul className="home-card-facts">
+                {character.facts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <p className="home-card-usable">{character.usableAs}</p>
           <TopicChips ids={character.topics} />
         </article>
