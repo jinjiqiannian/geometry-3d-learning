@@ -1,8 +1,8 @@
 {
-  "name": "即懂",
+  "name": "即懂 · 语文作文素材",
   "short_name": "即懂",
-  "description": "即懂 — 动画讲题，一看就懂。几何 / 排组 / 导数 / 圆锥曲线 / 物理",
-  "start_url": "/#/search",
+  "description": "按作文方向查找已核实的人物事例与金句，查看事实和出处，为语文议论文积累素材。",
+  "start_url": "/#/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
