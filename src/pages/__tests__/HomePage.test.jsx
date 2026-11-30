@@ -1,5 +1,6 @@
-import { render, screen, fireEvent } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MAIN_TOPICS, MAIN_TOPIC_MAP } from '../../data/composition/topics'
 import HomePage from '../HomePage'
 import MaterialsPage from '../MaterialsPage'
 import characters from '../../data/composition/characters.json'
@@ -29,6 +30,39 @@ describe('HomePage', () => {
       (name) => screen.queryAllByText(name).length > 0
     )
     expect(shown).toBe(true)
+  })
+
+  it('方向入口只计已核实人物与金句，使用主方向链接并能筛到同样数量', () => {
+    renderWithRouter(<Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/materials" element={<MaterialsPage />} />
+    </Routes>)
+    const section = screen.getByRole('region', { name: '作文方向' })
+    const entries = [...characters, ...quotes].filter((item) => item.verified === true)
+    const links = within(section).getAllByRole('link')
+    const topics = MAIN_TOPICS.filter((t) => entries.some((i) => i.mainTopic === t.id))
+    expect(links).toHaveLength(topics.length)
+    topics.forEach(({ id, label }) => {
+      const link = within(section).getByRole('link', { name: new RegExp(label) })
+      expect(link).toHaveAttribute('href', `/materials?topic=${id}`)
+      expect(within(link).getByText(`${entries.filter((i) => i.mainTopic === id).length} 条`)).toBeTruthy()
+    })
+    fireEvent.click(links[0])
+    expect(screen.getByRole('heading', { level: 1, name: topics[0].label })).toBeTruthy()
+    expect(screen.getAllByRole('article')).toHaveLength(entries.filter((i) => i.mainTopic === topics[0].id).length)
+  })
+
+  it('首页两张卡各自只链接到这条素材的主方向', () => {
+    renderWithRouter(<HomePage />)
+    const [personCard, quoteCard] = screen.getAllByRole('article')
+    const person = characters.find((c) => c.name === within(personCard).getByRole('heading').textContent)
+    const quote = quotes.find((q) => within(quoteCard).queryByText(`「${q.text}」`))
+    for (const [item, card] of [[person, personCard], [quote, quoteCard]]) {
+      expect(item.verified).toBe(true)
+      const link = within(card).getByRole('link')
+      expect(link).toHaveAccessibleName(MAIN_TOPIC_MAP[item.mainTopic].label)
+      expect(link).toHaveAttribute('href', `/materials?topic=${item.mainTopic}`)
+    }
   })
 
   it('素材未审定时不显示 fitFor / thesis / demo', () => {

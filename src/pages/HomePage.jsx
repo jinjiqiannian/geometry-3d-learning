@@ -14,16 +14,20 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import characters from '../data/composition/characters.json'
 import quotes from '../data/composition/quotes.json'
-import { TOPICS, topicLabel } from '../data/composition/topics'
+import { MAIN_TOPICS, MAIN_TOPIC_MAP } from '../data/composition/topics'
 import './HomePage.css'
 
 const DAY_MS = 86400000
+const verifiedCharacters = characters.filter((item) => item.verified === true)
+const verifiedQuotes = quotes.filter((item) => item.verified === true)
+const availableTopics = MAIN_TOPICS.map((topic) => ({
+  ...topic,
+  count: [...verifiedCharacters, ...verifiedQuotes].filter((item) => item.mainTopic === topic.id).length,
+})).filter((topic) => topic.count > 0)
 
 /** 同一天固定同一条，换一批时整体后移一位。 */
 function pick(list, day, shift) {
-  const verified = list.filter((item) => item.verified)
-  if (verified.length === 0) return null
-  return verified[(day + shift) % verified.length]
+  return list.length ? list[(day + shift) % list.length] : null
 }
 
 function todayLabel() {
@@ -31,15 +35,12 @@ function todayLabel() {
   return `${d.getMonth() + 1} 月 ${d.getDate()} 日`
 }
 
-function TopicChips({ ids, limit }) {
-  const shown = typeof limit === 'number' ? ids.slice(0, limit) : ids
+function MainTopicChip({ id }) {
+  const topic = MAIN_TOPIC_MAP[id]
+  if (!topic) return null
   return (
     <div className="home-chips">
-      {shown.map((id) => (
-        <Link key={id} to={`/materials?topic=${id}`} className="home-chip">
-          {topicLabel(id)}
-        </Link>
-      ))}
+      <Link to={`/materials?topic=${id}`} className="home-chip">{topic.label}</Link>
     </div>
   )
 }
@@ -48,8 +49,8 @@ export default function HomePage() {
   const [shift, setShift] = useState(0)
   const day = useMemo(() => Math.floor(Date.now() / DAY_MS), [])
 
-  const character = pick(characters, day, shift)
-  const quote = pick(quotes, day, shift)
+  const character = pick(verifiedCharacters, day, shift)
+  const quote = pick(verifiedQuotes, day, shift)
 
   return (
     <div className="home-page">
@@ -97,7 +98,7 @@ export default function HomePage() {
             </>
           )}
           <p className="home-card-usable">{character.usableAs}</p>
-          <TopicChips ids={character.topics} />
+          <MainTopicChip id={character.mainTopic} />
         </article>
       ) : (
         <p className="home-empty">素材积累中。</p>
@@ -112,20 +113,20 @@ export default function HomePage() {
           <blockquote className="home-quote-text">「{quote.text}」</blockquote>
           <p className="home-quote-source">{quote.source}</p>
           <p className="home-card-usable">{quote.usableAs}</p>
-          <TopicChips ids={quote.topics} />
+          <MainTopicChip id={quote.mainTopic} />
         </article>
       )}
 
-      <section className="home-section">
-        <h3 className="home-section-title">作文方向</h3>
+      <section className="home-section" aria-labelledby="home-topics-title">
+        <h3 id="home-topics-title" className="home-section-title">作文方向</h3>
         <div className="home-topics">
-          {TOPICS.map((topic) => (
+          {availableTopics.map((topic) => (
             <Link
               key={topic.id}
               to={`/materials?topic=${topic.id}`}
               className="home-topic"
             >
-              <span className="home-topic-label">{topic.label}</span>
+              <span className="home-topic-label">{topic.label} · <span>{topic.count} 条</span></span>
               <span className="home-topic-desc">{topic.desc}</span>
             </Link>
           ))}
