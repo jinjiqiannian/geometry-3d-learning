@@ -397,7 +397,12 @@
     display: none;
   }
 
-  /* 触控目标不小于 44px */
+  /* 顶栏品牌本身也是回首页的触控入口。 */
+  .app-nav-logo {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .app-nav-link {
     display: inline-flex;
     align-items: center;
