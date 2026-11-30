@@ -9,7 +9,7 @@
 |---|---|
 | 形态 | Web（Vite 构建）+ 安卓 APK（Capacitor 套壳） |
 | 数据 | 纯本地，素材内置在应用包里 |
-| 当前版本 | **v3.1.0** |
+| 当前版本 | **v3.1.1** |
 | 仓库 | https://github.com/jinjiqiannian/geometry-3d-learning |
 | 主分支 | `feat/scene-ir-gate` |
 
