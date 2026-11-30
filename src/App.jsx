@@ -70,6 +70,8 @@ const router = createHashRouter([
           </WrappedRoute>
         ),
       },
+      { path: 'english', element: <h1 className="page-placeholder">英语建设中。</h1> },
+      { path: 'papers', element: <h1 className="page-placeholder">试卷建设中。</h1> },
       // 旧链接兜底：/search、/teach、/explore 等历史路径统一回到首页
       { path: '*', element: <Navigate to="/" replace /> },
     ],

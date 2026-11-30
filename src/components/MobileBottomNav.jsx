@@ -18,9 +18,27 @@ function MaterialIcon({ active }) {
   )
 }
 
+function EnglishIcon({ active }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? 'var(--accent)' : 'var(--text-muted)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 18l5-12 5 12M5 14h6m5-4h5m-5 4h4m-4 4h5" />
+    </svg>
+  )
+}
+
+function PaperIcon({ active }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? 'var(--accent)' : 'var(--text-muted)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6" />
+    </svg>
+  )
+}
+
 const NAV_ITEMS = [
   { path: '/', label: '首页', icon: HomeIcon },
   { path: '/materials', label: '素材', icon: MaterialIcon },
+  { path: '/english', label: '英语', icon: EnglishIcon },
+  { path: '/papers', label: '试卷', icon: PaperIcon },
 ]
 
 export default function MobileBottomNav() {

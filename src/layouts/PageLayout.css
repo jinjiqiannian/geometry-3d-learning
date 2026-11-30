@@ -41,6 +41,13 @@
   }
 }
 
+.page-placeholder {
+  padding: 48px 16px;
+  text-align: center;
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+}
+
 /* 移动端：给固定底栏留出空间 */
 @media (max-width: 767px) {
   .page-main {
