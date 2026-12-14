@@ -45,7 +45,7 @@
 }
 
 .mb-nav-item.active {
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .mb-nav-item.active::after {
@@ -61,14 +61,14 @@
 }
 
 .mb-nav-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .mb-nav-item.active .mb-nav-label {
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .mb-nav-subject-wrapper {

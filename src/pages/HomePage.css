@@ -38,12 +38,14 @@
   color: var(--text-secondary);
   font-size: 13px;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.12s;
 }
 
-.home-shuffle:hover {
+.home-shuffle:active {
+  background: var(--accent-subtle);
   border-color: var(--accent);
   color: var(--accent-text);
+  transform: scale(0.97);
 }
 
 .home-card {
@@ -52,6 +54,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
+  overflow-wrap: anywhere;
 }
 
 .home-card--quote {
@@ -174,10 +177,12 @@
   color: var(--accent-text);
   font-size: 12px;
   text-decoration: none;
+  transition: background 0.15s, transform 0.12s;
 }
 
-.home-chip:hover {
+.home-chip:active {
   background: var(--accent-pressed);
+  transform: scale(0.97);
 }
 
 .home-section {
@@ -206,12 +211,13 @@
   border-radius: 16px;
   background: var(--bg-surface);
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
 }
 
-.home-topic:hover {
+.home-topic:active {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  background: var(--accent-subtle);
+  transform: scale(0.98);
 }
 
 .home-topic-label {
@@ -241,12 +247,13 @@
   border-radius: 16px;
   background: var(--bg-surface);
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
 }
 
-.home-entry:hover {
+.home-entry:active {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  background: var(--accent-subtle);
+  transform: scale(0.98);
 }
 
 .home-entry-title {
@@ -267,9 +274,26 @@
   color: var(--text-muted);
 }
 
+@media (hover: hover) {
+  .home-shuffle:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .home-chip:hover {
+    background: var(--accent-pressed);
+  }
+
+  .home-topic:hover,
+  .home-entry:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+}
+
 @media (max-width: 640px) {
   .home-page {
-    padding: 20px 16px 80px;
+    padding: 20px 16px 24px;
   }
 
   .home-title {
@@ -284,8 +308,11 @@
     font-size: 18px;
   }
 
-  .home-topics,
-  .home-entries {
+  .home-topics {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .home-entries {
+    grid-template-columns: 1fr;
   }
 }
