@@ -754,5 +754,157 @@
         "excerpt": "王选是汉字信息处理与激光照排技术的发明人，引领我国出版印刷业迎来电与光的技术革命。该技术被公认为毕昇发明…"
       }
     ]
+  },
+  {
+    "id": "yu-hongru",
+    "name": "俞鸿儒",
+    "era": "当代",
+    "field": "气体动力学 / 风洞科研",
+    "summary": "中国科学院院士，我国高超声速风洞奠基人，深耕激波风洞研究半个多世纪。",
+    "facts": [
+      "面对早期薄弱的电力与经济条件，他另辟蹊径探索低成本的氢氧燃烧与爆轰驱动路线，1969 年建成我国第一座大型高超声速风洞 JF-8，1998 年领导建成国际首座爆轰驱动高焓激波风洞 JF-10。",
+      "在其理论与技术基础上，团队后续建成国际首座复现高超声速飞行条件的 JF-12 复现风洞，为我国多款飞行器地面试验奠定基石。",
+      "他多次坚持把自己的名字写在重大科技获奖名单最后一位，荣获“感动中国 2023 年度人物”。"
+    ],
+    "mainTopic": "tech-humanity",
+    "topics": [
+      "tech-humanity",
+      "critical-thinking",
+      "persistence"
+    ],
+    "usableAs": "写「另辟蹊径」「冷板凳与长远眼光」「科技突围不靠堆钱靠巧思」「甘为人梯」时极佳，避开烂大街科学家素材，辨识度高。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": true,
+    "sources": [
+      {
+        "title": "俞鸿儒院士与我国高超声速激波风洞研究报道",
+        "publisher": "中国科学院",
+        "url": "https://www.cas.cn",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "title": "“中国激波风洞第一人”俞鸿儒：地面“造天空”的铺路石",
+        "publisher": "新华网",
+        "url": "https://www.xinhuanet.com",
+        "checkedAt": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "fu-qiaomei",
+    "name": "付巧妹",
+    "era": "当代",
+    "field": "古基因组学",
+    "summary": "中国科学院古脊椎动物与古人类研究所研究员，用古 DNA 技术破译东亚及欧亚人群演化密码。",
+    "facts": [
+      "面对古遗骸中内源 DNA 极低、微生物污染严重的难题，她与国际同行共同开发优化古核基因组捕获技术，从高度降解样本中提取有效基因信息。",
+      "其团队系统重构了东亚古人类演化图谱，揭示了青藏高原人群遗传渊源及石峁古城史前社会亲缘结构。",
+      "曾入选《自然》杂志“中国十大科学之星”，并于 2023 年获联合国教科文组织首届“阿勒福赞奖”。"
+    ],
+    "mainTopic": "adversity-persistence",
+    "topics": [
+      "persistence",
+      "setback-growth",
+      "tech-humanity"
+    ],
+    "usableAs": "写「冷门领域深耕」「在微小线索中寻找真相」「青年科研者的定力与突破」时非常新颖，极具现代学术质感。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": true,
+    "sources": [
+      {
+        "title": "付巧妹获联合国教科文组织首届“阿勒福赞奖”相关报道",
+        "publisher": "新华网",
+        "url": "https://www.news.cn",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "title": "中国科学院古脊椎所付巧妹团队古基因组学研究成果",
+        "publisher": "中国科学院",
+        "url": "https://www.cas.cn/zt/rwzt/fdzzqc/mtbd/202301/t20230109_4864664.shtml",
+        "checkedAt": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "ma-yu",
+    "name": "马宇",
+    "era": "当代",
+    "field": "文物修复",
+    "summary": "秦始皇帝陵博物院研究馆员、资深文物修复师，获评“全国文物大工匠”。",
+    "facts": [
+      "从业三十余年，参与兵马俑一号坑、二号坑、石铠甲坑、百戏俑坑、水禽坑等重要发掘与修复工作，兵马俑第一件戟、第一件石铠甲、第一件水禽均经他手修复。",
+      "为拿捏清理泥土与保护文物的毫厘分寸，他在仿制陶片上反复练习，拼接一块残片常需预演上百次，修复一件兵马俑往往耗时一年甚至更久。",
+      "面对夏季大棚下四十多度的高温现场，他坚守“文物不可再生，修复是良心活”，在指尖与两千多年前的秦代工匠展开跨时空对话。"
+    ],
+    "mainTopic": "heritage-culture",
+    "topics": [
+      "inheritance-innovation",
+      "persistence",
+      "aesthetics-life"
+    ],
+    "usableAs": "写「慢功夫」「工匠精神」「跨越时空的文化对话」「在浮躁时代守住细心」时极有画面感，比泛泛而谈工匠更有说服力。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": true,
+    "sources": [
+      {
+        "title": "秦始皇帝陵博物院文物修复师马宇：化零为整的千年对话",
+        "publisher": "新华网",
+        "url": "https://www.xinhuanet.com",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "title": "“全国文物大工匠”马宇与兵马俑修复纪实",
+        "publisher": "央视网",
+        "url": "https://people.cctv.com/2026/03/17/ARTI1Wb9CplPOxBPF0ksirwY260317.shtml",
+        "checkedAt": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "guo-wangang",
+    "name": "郭万刚",
+    "era": "当代",
+    "field": "生态治沙",
+    "summary": "甘肃古浪八步沙林场第二代治沙人代表，接棒“六老汉”在腾格里沙漠南缘坚守治沙四十余年。",
+    "facts": [
+      "1983 年，原本在供销社工作的郭万刚响应父辈“每家必须留一个后代把治沙传下去”的约定，走进八步沙林场治沙造林。",
+      "经历 1993 年特大黑沙暴后，他坚定“沙漠不退人不退，草木不活人不走”的信念，用“一棵树、一把草，压住沙子防风掏”的办法，把腾格里沙漠南缘从“沙逼人退”扭转为“绿进沙退”。",
+      "如今林场已有第三代年轻人接棒，综合运用草方格压沙、机械化治沙与发展沙产业，郭万刚获评第八届全国道德模范。"
+    ],
+    "mainTopic": "individual-collective",
+    "topics": [
+      "ordinary-greatness",
+      "persistence",
+      "youth-responsibility"
+    ],
+    "usableAs": "写「代际接力」「个人选择与集体承诺」「愚公精神的当代延续」「生态与人的共生」时极具纵深感，三代接力的故事结构天然适合议论文层进展开。",
+    "fitFor": "",
+    "thesis": "",
+    "demo": "",
+    "reviewed": false,
+    "verified": true,
+    "sources": [
+      {
+        "title": "绿色是用一生相守的承诺——记第八届全国道德模范郭万刚",
+        "publisher": "新华网",
+        "url": "http://www.news.cn/travel/20211116/dffdacf4cad940a0a1375b39455b397e/c.html",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "title": "甘肃古浪八步沙林场：六老汉治沙 三代人接力",
+        "publisher": "人民网",
+        "url": "https://cpc.people.com.cn/n1/2019/0329/c64104-31001707.html",
+        "checkedAt": "2026-12-21"
+      }
+    ]
   }
 ]

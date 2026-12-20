@@ -5,8 +5,10 @@ import { MAIN_TOPIC_MAP } from '../../data/composition/topics'
 import HomePage from '../HomePage'
 import MaterialsPage from '../MaterialsPage'
 import StudyHubPage from '../StudyHubPage'
+import EnglishPage from '../EnglishPage'
 import characters from '../../data/composition/characters.json'
 import * as aiService from '../../services/aiService'
+import { getDueReviewItems } from '../../services/studyData'
 
 const verifiedNames = characters.filter((c) => c.verified).map((c) => c.name)
 
@@ -192,5 +194,95 @@ describe('MaterialsPage', () => {
       expect(container.querySelector('.mat-thesis')).toBeNull()
       expect(container.querySelector('.mat-demo')).toBeNull()
     }
+  })
+
+  it('包含扩充的小众已核实人物素材（如俞鸿儒、马宇）', () => {
+    renderWithRouter(<MaterialsPage />)
+    expect(screen.getByText('俞鸿儒')).toBeTruthy()
+    expect(screen.getByText('马宇')).toBeTruthy()
+  })
+})
+
+describe('EnglishPage（高考英语精析）', () => {
+  it('提取高考高频生词与长难句，并支持一键加入艾宾浩斯复习', async () => {
+    const spy = vi.spyOn(aiService, 'chatCompletion').mockResolvedValueOnce(
+      JSON.stringify({
+        summary: '短文讨论城市绿化如何缓解热岛效应。',
+        vocabulary: [
+          {
+            word: 'address',
+            phonetic: '/əˈdres/',
+            partOfSpeech: 'v.',
+            meaning: '设法解决（熟词生义）',
+            level: '高考3500高频',
+            reason: '阅读题干常见同义替换 solve',
+            example: 'Cities are taking steps to address the heat.',
+          },
+        ],
+        sentences: [
+          {
+            original: 'What matters most is how communities sustain green spaces.',
+            structure: '主语从句 What matters most + 系动词 is + 表语从句 how...',
+            translation: '最重要的是社区如何持续维护绿地。',
+            grammarNote: 'what 引导主语从句并在从句中作主语',
+          },
+        ],
+      })
+    )
+
+    renderWithRouter(<EnglishPage />)
+    const beforeDue = getDueReviewItems().length
+
+    fireEvent.change(screen.getByLabelText(/粘贴英文段落/), {
+      target: { value: 'Cities are taking steps to address the urban heat.' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: '提取高考 3500 高频词与长难句' }))
+
+    await waitFor(() => {
+      expect(screen.getByText('address')).toBeTruthy()
+      expect(screen.getByText(/设法解决/)).toBeTruthy()
+      expect(screen.getByText(/长难句拆解/)).toBeTruthy()
+    })
+
+    const addButtons = screen.getAllByRole('button', { name: '+ 加入艾宾浩斯复习' })
+    fireEvent.click(addButtons[0])
+    expect(getDueReviewItems().length).toBe(beforeDue + 1)
+
+    spy.mockRestore()
+  })
+
+  it('口述翻译纠错返回评分并指出影响做题的理解偏差', async () => {
+    const spy = vi.spyOn(aiService, 'chatCompletion').mockResolvedValueOnce(
+      JSON.stringify({
+        accuracyScore: 78,
+        summary: '大意基本正确，但转折词后面的否定含义看反了。',
+        mistakes: [
+          {
+            originalSnippet: 'far from being solved',
+            userVersion: '快要解决了',
+            correctVersion: '远未得到解决',
+            examImpact: '会把作者的担忧态度误判为乐观，导致主旨题选错。',
+          },
+        ],
+      })
+    )
+
+    renderWithRouter(<EnglishPage />)
+    fireEvent.click(screen.getByRole('tab', { name: '口述翻译纠错' }))
+    fireEvent.change(screen.getByLabelText(/英文原文/), {
+      target: { value: 'The problem is far from being solved.' },
+    })
+    fireEvent.change(screen.getByLabelText(/你的口述 \/ 文字翻译/), {
+      target: { value: '这个问题快要解决了。' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: '诊断翻译并定位做题误区' }))
+
+    await waitFor(() => {
+      expect(screen.getByText('78')).toBeTruthy()
+      expect(screen.getByText(/远未得到解决/)).toBeTruthy()
+      expect(screen.getByText(/导致主旨题选错/)).toBeTruthy()
+    })
+
+    spy.mockRestore()
   })
 })
