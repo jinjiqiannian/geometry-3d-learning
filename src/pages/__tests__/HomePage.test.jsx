@@ -1,10 +1,12 @@
-import { render, screen, fireEvent, within } from '@testing-library/react'
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { vi } from 'vitest'
 import { MAIN_TOPIC_MAP } from '../../data/composition/topics'
 import HomePage from '../HomePage'
 import MaterialsPage from '../MaterialsPage'
 import StudyHubPage from '../StudyHubPage'
 import characters from '../../data/composition/characters.json'
+import * as aiService from '../../services/aiService'
 
 const verifiedNames = characters.filter((c) => c.verified).map((c) => c.name)
 
@@ -76,6 +78,83 @@ describe('StudyHubPage（艾宾浩斯复习与每日委托）', () => {
     expect(screen.getByText('0 / 4')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /精读今日 1 条人物素材/ }))
     expect(screen.getByText('1 / 4')).toBeTruthy()
+  })
+
+  it('AI 费曼打分后展示分数与卡壳点，并可一键加入艾宾浩斯复习', async () => {
+    const spy = vi.spyOn(aiService, 'chatCompletion').mockResolvedValueOnce(
+      JSON.stringify({
+        expressionScore: 86,
+        masteryScore: 74,
+        summary: '主干思路清楚，但漏掉了定义域边界检查。',
+        stuckPoints: [
+          {
+            point: '极值点判定漏查端点',
+            supplement: '求导找驻点后必须比较区间端点函数值。',
+          },
+        ],
+        followUpQuestion: '若函数在闭区间端点处不可导怎么处理？',
+      })
+    )
+
+    renderWithRouter(
+      <Routes>
+        <Route path="/study" element={<StudyHubPage />} />
+      </Routes>,
+      ['/study?tab=feynman']
+    )
+
+    expect(screen.getByText(/今日待复习 3 条/)).toBeTruthy()
+    fireEvent.change(screen.getByLabelText(/你的讲解/), {
+      target: { value: '求导等于零的点就是函数的极值点。' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: '提交给 AI 打分与找卡壳点' }))
+
+    await waitFor(() => {
+      expect(screen.getByText('86')).toBeTruthy()
+      expect(screen.getByText('74')).toBeTruthy()
+      expect(screen.getByText('极值点判定漏查端点')).toBeTruthy()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: '+ 加入艾宾浩斯复习' }))
+    expect(screen.getByText(/今日待复习 4 条/)).toBeTruthy()
+
+    spy.mockRestore()
+  })
+
+  it('拍卷子 AI 反考生成问题后可一键带入讲给 AI 听', async () => {
+    const spy = vi.spyOn(aiService, 'chatCompletion').mockResolvedValueOnce(
+      JSON.stringify({
+        paperSummary: '本题考查函数单调性与参数讨论。',
+        questions: [
+          {
+            question: '为什么需要对参数 a 进行分类讨论？',
+            focus: '导函数零点与定义域的相对位置关系',
+          },
+        ],
+      })
+    )
+
+    renderWithRouter(
+      <Routes>
+        <Route path="/study" element={<StudyHubPage />} />
+      </Routes>,
+      ['/study?tab=feynman']
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: '拍卷子 AI 反考' }))
+    fireEvent.change(screen.getByLabelText(/粘贴题目/), {
+      target: { value: '已知 f(x) = ax - ln x，讨论其单调性。' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: '让 AI 针对卷子反考我' }))
+
+    await waitFor(() => {
+      expect(screen.getByText(/为什么需要对参数 a 进行分类讨论/)).toBeTruthy()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: '我来给 AI 讲这道题' }))
+    expect(screen.getByLabelText(/知识点 \/ 题目/).value).toContain('参数 a')
+
+    spy.mockRestore()
   })
 })
 

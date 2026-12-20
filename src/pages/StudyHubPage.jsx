@@ -19,10 +19,12 @@ import {
   importStudyData,
   saveConfig,
 } from '../services/storageService'
+import FeynmanPanel from '../components/FeynmanPanel'
 import './StudyHubPage.css'
 
 const TABS = [
   { id: 'review', label: '艾宾浩斯复习' },
+  { id: 'feynman', label: 'AI 费曼' },
   { id: 'commissions', label: '委托与活动' },
   { id: 'settings', label: 'AI 与服务器' },
 ]
@@ -286,6 +288,13 @@ export default function StudyHubPage() {
             </div>
           )}
         </section>
+      )}
+
+      {activeTab === 'feynman' && (
+        <FeynmanPanel
+          onReviewAdded={refreshReviewState}
+          onOpenSettings={() => setParams({ tab: 'settings' })}
+        />
       )}
 
       {activeTab === 'commissions' && (
