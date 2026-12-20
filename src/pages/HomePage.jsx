@@ -1,31 +1,49 @@
 /**
- * 自用首页。
+ * 全局学习中枢首页。
  *
- * 两块内容：
- * 1. 今日素材 —— 一条人物 + 一条金句，按日期轮换，可手动换一批。
- *    素材全部来自 src/data/composition/，每条都带 sources 与 verified，
- *    未核实的条目不进首页（见 docs/DECISIONS.md D4）。
- * 2. 功能入口 —— 搜题 / 教学 / 素材库 / 3D 探索。
- *
- * 不做推送：这是刻意的决定，打开 App 才看，避免攒一堆未读。
+ * 三层轻结构：
+ * 1. 今日行动引导 —— 艾宾浩斯待复习 + 每日委托进度
+ * 2. 各专区快捷入口 —— 连接学习复习 / 语文素材 / 英语精析 / 试卷挑战
+ * 3. 紧凑版今日人物推送 —— 保留单张已核实人物卡（支持换一批），不再偏向单一板块
  */
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import characters from '../data/composition/characters.json'
-import quotes from '../data/composition/quotes.json'
-import { MAIN_TOPICS, MAIN_TOPIC_MAP } from '../data/composition/topics'
+import { MAIN_TOPIC_MAP } from '../data/composition/topics'
+import {
+  getDailyCommissions,
+  getDueReviewItems,
+  getWeekendEvent,
+} from '../services/studyData'
 import './HomePage.css'
 
 const DAY_MS = 86400000
 const verifiedCharacters = characters.filter((item) => item.verified === true)
-const verifiedQuotes = quotes.filter((item) => item.verified === true)
-const availableTopics = MAIN_TOPICS.map((topic) => ({
-  ...topic,
-  count: [...verifiedCharacters, ...verifiedQuotes].filter((item) => item.mainTopic === topic.id).length,
-})).filter((topic) => topic.count > 0)
 
-/** 同一天固定同一条，换一批时整体后移一位。 */
+const HUB_ENTRIES = [
+  {
+    to: '/study',
+    title: '学习与复习',
+    desc: '费曼自述 · 艾宾浩斯遗忘曲线',
+  },
+  {
+    to: '/materials',
+    title: '语文素材库',
+    desc: '按作文方向查人物与金句',
+  },
+  {
+    to: '/english',
+    title: '英语精析',
+    desc: '3500 高频生词 · 长难句 · 翻译',
+  },
+  {
+    to: '/papers',
+    title: '试卷与挑战',
+    desc: '多学科卷子检测 · 周末大活动',
+  },
+]
+
 function pick(list, day, shift) {
   return list.length ? list[(day + shift) % list.length] : null
 }
@@ -35,112 +53,113 @@ function todayLabel() {
   return `${d.getMonth() + 1} 月 ${d.getDate()} 日`
 }
 
-function MainTopicChip({ id }) {
-  const topic = MAIN_TOPIC_MAP[id]
-  if (!topic) return null
-  return (
-    <div className="home-chips">
-      <Link to={`/materials?topic=${id}`} className="home-chip">{topic.label}</Link>
-    </div>
-  )
-}
-
 export default function HomePage() {
   const [shift, setShift] = useState(0)
   const day = useMemo(() => Math.floor(Date.now() / DAY_MS), [])
 
   const character = pick(verifiedCharacters, day, shift)
-  const quote = pick(verifiedQuotes, day, shift)
+  const dueCount = useMemo(() => getDueReviewItems().length, [])
+  const commissions = useMemo(() => getDailyCommissions(), [])
+  const weekend = useMemo(() => getWeekendEvent(), [])
+
+  const doneCount = commissions.items.filter((i) => i.done).length
+  const totalCount = commissions.items.length
+  const mainTopic = character ? MAIN_TOPIC_MAP[character.mainTopic] : null
 
   return (
     <div className="home-page">
       <header className="home-head">
         <div>
-          <p className="home-kicker">今日素材</p>
+          <p className="home-kicker">今日学习中枢</p>
           <h1 className="home-title">{todayLabel()}</h1>
         </div>
-        <button
-          type="button"
-          className="home-shuffle"
-          onClick={() => setShift((s) => s + 1)}
-        >
-          换一批
-        </button>
+        <Link to="/study?tab=settings" className="home-settings-link">
+          AI / 备份
+        </Link>
       </header>
 
-      {character ? (
-        <article className="home-card">
-          <div className="home-card-top">
-            <span className="home-card-kind">人物</span>
-            <span className="home-card-meta">
-              {character.era} · {character.field}
-            </span>
-          </div>
-          <h2 className="home-card-name">{character.name}</h2>
-          {character.reviewed === true ? (
-            <>
-              {character.fitFor && (
-                <p className="home-fitfor">{character.fitFor}</p>
-              )}
-              {character.thesis && (
-                <p className="home-thesis">{character.thesis}</p>
-              )}
-              {character.demo && <p className="home-demo">{character.demo}</p>}
-            </>
-          ) : (
-            <>
-              <p className="home-card-summary">{character.summary}</p>
-              <ul className="home-card-facts">
-                {character.facts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p className="home-card-usable">{character.usableAs}</p>
-          <MainTopicChip id={character.mainTopic} />
-        </article>
-      ) : (
-        <p className="home-empty">素材积累中。</p>
-      )}
+      <section className="home-status-grid" aria-label="今日行动引导">
+        <Link to="/study" className="home-status-card home-status-card--accent">
+          <span className="home-status-label">艾宾浩斯待复习</span>
+          <strong className="home-status-value">{dueCount} 条</strong>
+          <span className="home-status-hint">
+            {dueCount > 0 ? '点击开始费曼复盘' : '今日复习已清空'}
+          </span>
+        </Link>
 
-      {quote && (
-        <article className="home-card home-card--quote">
-          <div className="home-card-top">
-            <span className="home-card-kind home-card-kind--quote">金句</span>
-            <span className="home-card-meta">{quote.author}</span>
-          </div>
-          <blockquote className="home-quote-text">「{quote.text}」</blockquote>
-          <p className="home-quote-source">{quote.source}</p>
-          <p className="home-card-usable">{quote.usableAs}</p>
-          <MainTopicChip id={quote.mainTopic} />
-        </article>
-      )}
+        <Link to="/study?tab=commissions" className="home-status-card">
+          <span className="home-status-label">每日委托</span>
+          <strong className="home-status-value">
+            {doneCount} / {totalCount}
+          </strong>
+          <span className="home-status-hint">
+            {weekend.isWeekend
+              ? weekend.done
+                ? '周末大活动已完成'
+                : '周末大活动进行中'
+              : '查看今日必做与周末挑战'}
+          </span>
+        </Link>
+      </section>
 
-      <section className="home-section" aria-labelledby="home-topics-title">
-        <h3 id="home-topics-title" className="home-section-title">作文方向</h3>
-        <div className="home-topics">
-          {availableTopics.map((topic) => (
-            <Link
-              key={topic.id}
-              to={`/materials?topic=${topic.id}`}
-              className="home-topic"
-            >
-              <span className="home-topic-label">{topic.label} · <span>{topic.count} 条</span></span>
-              <span className="home-topic-desc">{topic.desc}</span>
+      <section className="home-section" aria-labelledby="home-hub-title">
+        <h2 id="home-hub-title" className="home-section-title">学习专区</h2>
+        <div className="home-entries">
+          {HUB_ENTRIES.map((entry) => (
+            <Link key={entry.to} to={entry.to} className="home-entry">
+              <span className="home-entry-title">{entry.title}</span>
+              <span className="home-entry-desc">{entry.desc}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="home-section">
-        <h3 className="home-section-title">功能</h3>
-        <div className="home-entries">
-          <Link to="/materials" className="home-entry">
-            <span className="home-entry-title">素材库</span>
-            <span className="home-entry-desc">按作文方向筛选人物与金句</span>
-          </Link>
+      <section className="home-section" aria-labelledby="home-daily-person-title">
+        <div className="home-section-head">
+          <h2 id="home-daily-person-title" className="home-section-title">
+            今日人物推送
+          </h2>
+          <button
+            type="button"
+            className="home-shuffle"
+            onClick={() => setShift((s) => s + 1)}
+          >
+            换一批
+          </button>
         </div>
+
+        {character ? (
+          <article className="home-card">
+            <div className="home-card-top">
+              <span className="home-card-kind">人物</span>
+              <span className="home-card-meta">
+                {character.era} · {character.field}
+              </span>
+            </div>
+            <h3 className="home-card-name">{character.name}</h3>
+            {character.reviewed === true ? (
+              <>
+                {character.fitFor && <p className="home-fitfor">{character.fitFor}</p>}
+                {character.thesis && <p className="home-thesis">{character.thesis}</p>}
+              </>
+            ) : (
+              <p className="home-card-summary">{character.summary}</p>
+            )}
+            <p className="home-card-usable">{character.usableAs}</p>
+            {mainTopic && (
+              <div className="home-chips">
+                <Link
+                  to={`/materials?topic=${character.mainTopic}`}
+                  className="home-chip"
+                >
+                  {mainTopic.label}
+                </Link>
+              </div>
+            )}
+          </article>
+        ) : (
+          <p className="home-empty">素材积累中。</p>
+        )}
       </section>
     </div>
   )

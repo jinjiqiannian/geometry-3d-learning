@@ -1,7 +1,7 @@
 .home-page {
   max-width: 880px;
   margin: 0 auto;
-  padding: 28px 20px 72px;
+  padding: 24px 20px 48px;
 }
 
 .home-head {
@@ -9,7 +9,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .home-kicker {
@@ -21,17 +21,152 @@
 
 .home-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 650;
   color: var(--text-primary);
 }
 
+.home-settings-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.12s;
+}
+
+.home-settings-link:active {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  transform: scale(0.97);
+}
+
+/* ── 顶部行动引导双卡 ── */
+.home-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.home-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+
+.home-status-card--accent {
+  background: var(--accent-subtle);
+  border-color: rgba(36, 90, 82, 0.22);
+}
+
+.home-status-card:active {
+  border-color: var(--accent);
+  transform: scale(0.98);
+}
+
+.home-status-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.home-status-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.home-status-card--accent .home-status-value {
+  color: var(--accent-text);
+}
+
+.home-status-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ── 区块 ── */
+.home-section {
+  margin-top: 22px;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.home-section-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.home-section-head .home-section-title {
+  margin-bottom: 0;
+}
+
+.home-entries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.home-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 76px;
+  padding: 14px 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+
+.home-entry:active {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  transform: scale(0.98);
+}
+
+.home-entry-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.home-entry-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ── 紧凑版今日人物推送 ── */
 .home-shuffle {
   flex: none;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 18px;
+  padding: 6px 14px;
   border: 1px solid var(--border-default);
   border-radius: 999px;
   background: var(--bg-surface);
@@ -49,24 +184,19 @@
 }
 
 .home-card {
-  padding: 20px 22px;
-  margin-bottom: 14px;
+  padding: 16px 18px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   overflow-wrap: anywhere;
 }
 
-.home-card--quote {
-  background: var(--accent-subtle);
-  border-color: transparent;
-}
-
 .home-card-top {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .home-card-kind {
@@ -78,10 +208,6 @@
   letter-spacing: 0.06em;
 }
 
-.home-card-kind--quote {
-  background: var(--brand-orange-deep);
-}
-
 .home-card-meta {
   font-size: 12px;
   color: var(--text-muted);
@@ -89,7 +215,7 @@
 
 .home-card-name {
   margin: 0 0 6px;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 650;
   color: var(--text-primary);
 }
@@ -97,46 +223,12 @@
 .home-card-summary {
   margin: 0 0 10px;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
-.home-card-facts {
-  margin: 0 0 12px;
-  padding-left: 18px;
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.home-card-usable {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-left: 3px solid var(--accent);
-  background: var(--bg-base);
-  border-radius: 0 8px 8px 0;
-  font-size: 13px;
-  line-height: 1.75;
-  color: var(--text-secondary);
-}
-
-.home-quote-text {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--text-primary);
-}
-
-.home-quote-source {
-  margin: 0 0 12px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-/* ── 审定后的三段内容 ── */
 .home-fitfor {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 13px;
   color: var(--accent-text);
 }
@@ -145,19 +237,20 @@
   margin: 0 0 10px;
   padding-left: 12px;
   border-left: 3px solid var(--accent);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--text-primary);
 }
 
-.home-demo {
-  margin: 0 0 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--accent-subtle);
-  font-size: 14px;
-  line-height: 1.9;
+.home-card-usable {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-base);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
@@ -185,96 +278,14 @@
   transform: scale(0.97);
 }
 
-.home-section {
-  margin-top: 28px;
-}
-
-.home-section-title {
-  margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.home-topics {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 10px;
-}
-
-.home-topic {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  background: var(--bg-surface);
-  text-decoration: none;
-  transition: border-color 0.15s, background 0.15s, transform 0.12s;
-}
-
-.home-topic:active {
-  border-color: var(--accent);
-  background: var(--accent-subtle);
-  transform: scale(0.98);
-}
-
-.home-topic-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.home-topic-desc {
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.home-entries {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
-}
-
-.home-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  background: var(--bg-surface);
-  text-decoration: none;
-  transition: border-color 0.15s, background 0.15s, transform 0.12s;
-}
-
-.home-entry:active {
-  border-color: var(--accent);
-  background: var(--accent-subtle);
-  transform: scale(0.98);
-}
-
-.home-entry-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.home-entry-desc {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
 .home-empty {
-  padding: 28px;
+  padding: 24px;
   text-align: center;
   color: var(--text-muted);
 }
 
 @media (hover: hover) {
+  .home-settings-link:hover,
   .home-shuffle:hover {
     border-color: var(--accent);
     color: var(--accent-text);
@@ -284,7 +295,7 @@
     background: var(--accent-pressed);
   }
 
-  .home-topic:hover,
+  .home-status-card:hover,
   .home-entry:hover {
     border-color: var(--accent);
     transform: translateY(-1px);
@@ -293,7 +304,7 @@
 
 @media (max-width: 640px) {
   .home-page {
-    padding: 20px 16px 24px;
+    padding: 18px 16px 24px;
   }
 
   .home-title {
@@ -301,18 +312,6 @@
   }
 
   .home-card {
-    padding: 16px;
-  }
-
-  .home-quote-text {
-    font-size: 18px;
-  }
-
-  .home-topics {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .home-entries {
-    grid-template-columns: 1fr;
+    padding: 15px 16px;
   }
 }

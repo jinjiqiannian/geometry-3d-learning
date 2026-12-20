@@ -10,6 +10,15 @@ function HomeIcon({ active }) {
   )
 }
 
+function StudyIcon({ active }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? 'var(--accent)' : 'var(--text-muted)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="12 7 12 12 15 15" />
+    </svg>
+  )
+}
+
 function MaterialIcon({ active }) {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? 'var(--accent)' : 'var(--text-muted)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -36,6 +45,7 @@ function PaperIcon({ active }) {
 
 const NAV_ITEMS = [
   { path: '/', label: '首页', icon: HomeIcon },
+  { path: '/study', label: '学习', icon: StudyIcon },
   { path: '/materials', label: '素材', icon: MaterialIcon },
   { path: '/english', label: '英语', icon: EnglishIcon },
   { path: '/papers', label: '试卷', icon: PaperIcon },

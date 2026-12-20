@@ -4,6 +4,7 @@ import './AppNavigation.css'
 
 const NAV_ITEMS = [
   { path: '/', label: '首页' },
+  { path: '/study', label: '学习' },
   { path: '/materials', label: '素材' },
   { path: '/english', label: '英语' },
   { path: '/papers', label: '试卷' },

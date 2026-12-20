@@ -7,6 +7,7 @@ import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 
 // ── Route-level code splitting ──
 const HomePage = lazy(() => import('./pages/HomePage'));
+const StudyHubPage = lazy(() => import('./pages/StudyHubPage'));
 const MaterialsPage = lazy(() => import('./pages/MaterialsPage'));
 
 // ── Suspense fallback ──
@@ -59,6 +60,14 @@ const router = createHashRouter([
         element: (
           <WrappedRoute>
             <HomePage />
+          </WrappedRoute>
+        ),
+      },
+      {
+        path: 'study',
+        element: (
+          <WrappedRoute>
+            <StudyHubPage />
           </WrappedRoute>
         ),
       },

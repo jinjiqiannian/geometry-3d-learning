@@ -1,10 +1,10 @@
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
-import { MAIN_TOPICS, MAIN_TOPIC_MAP } from '../../data/composition/topics'
+import { MAIN_TOPIC_MAP } from '../../data/composition/topics'
 import HomePage from '../HomePage'
 import MaterialsPage from '../MaterialsPage'
+import StudyHubPage from '../StudyHubPage'
 import characters from '../../data/composition/characters.json'
-import quotes from '../../data/composition/quotes.json'
 
 const verifiedNames = characters.filter((c) => c.verified).map((c) => c.name)
 
@@ -12,69 +12,70 @@ function renderWithRouter(ui, entries = ['/']) {
   return render(<MemoryRouter initialEntries={entries}>{ui}</MemoryRouter>)
 }
 
-describe('HomePage', () => {
-  it('展示一条已核实的人物素材', () => {
+beforeEach(() => {
+  window.localStorage.clear()
+})
+
+describe('HomePage（全局学习中枢）', () => {
+  it('展示今日行动引导与全部学习专区入口', () => {
     renderWithRouter(<HomePage />)
-    const shown = verifiedNames.some(
-      (name) => screen.queryAllByText(name).length > 0
-    )
-    expect(shown).toBe(true)
+    expect(screen.getByText('艾宾浩斯待复习')).toBeTruthy()
+    expect(screen.getByText('每日委托')).toBeTruthy()
+
+    const hub = screen.getByRole('region', { name: '学习专区' })
+    expect(within(hub).getByRole('link', { name: /学习与复习/ })).toHaveAttribute('href', '/study')
+    expect(within(hub).getByRole('link', { name: /语文素材库/ })).toHaveAttribute('href', '/materials')
+    expect(within(hub).getByRole('link', { name: /英语精析/ })).toHaveAttribute('href', '/english')
+    expect(within(hub).getByRole('link', { name: /试卷与挑战/ })).toHaveAttribute('href', '/papers')
   })
 
-  it('有「换一批」按钮且点击后仍能渲染', () => {
+  it('保留紧凑版已核实今日人物卡片且支持换一批', () => {
     renderWithRouter(<HomePage />)
+    const articles = screen.getAllByRole('article')
+    expect(articles).toHaveLength(1)
+
+    const shown = verifiedNames.some((name) => screen.queryAllByText(name).length > 0)
+    expect(shown).toBe(true)
+
     const btn = screen.getByRole('button', { name: '换一批' })
     fireEvent.click(btn)
-    expect(btn).toBeTruthy()
-    const shown = verifiedNames.some(
-      (name) => screen.queryAllByText(name).length > 0
-    )
-    expect(shown).toBe(true)
+    const stillShown = verifiedNames.some((name) => screen.queryAllByText(name).length > 0)
+    expect(stillShown).toBe(true)
   })
 
-  it('方向入口只计已核实人物与金句，使用主方向链接并能筛到同样数量', () => {
-    renderWithRouter(<Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/materials" element={<MaterialsPage />} />
-    </Routes>)
-    const section = screen.getByRole('region', { name: '作文方向' })
-    const entries = [...characters, ...quotes].filter((item) => item.verified === true)
-    const links = within(section).getAllByRole('link')
-    const topics = MAIN_TOPICS.filter((t) => entries.some((i) => i.mainTopic === t.id))
-    expect(links).toHaveLength(topics.length)
-    topics.forEach(({ id, label }) => {
-      const link = within(section).getByRole('link', { name: new RegExp(label) })
-      expect(link).toHaveAttribute('href', `/materials?topic=${id}`)
-      expect(within(link).getByText(`${entries.filter((i) => i.mainTopic === id).length} 条`)).toBeTruthy()
-    })
-    fireEvent.click(links[0])
-    expect(screen.getByRole('heading', { level: 1, name: topics[0].label })).toBeTruthy()
-    expect(screen.getAllByRole('article')).toHaveLength(entries.filter((i) => i.mainTopic === topics[0].id).length)
-  })
-
-  it('首页两张卡各自只链接到这条素材的主方向', () => {
+  it('首页人物卡只链接到该人物的主方向', () => {
     renderWithRouter(<HomePage />)
-    const [personCard, quoteCard] = screen.getAllByRole('article')
-    const person = characters.find((c) => c.name === within(personCard).getByRole('heading').textContent)
-    const quote = quotes.find((q) => within(quoteCard).queryByText(`「${q.text}」`))
-    for (const [item, card] of [[person, personCard], [quote, quoteCard]]) {
-      expect(item.verified).toBe(true)
-      const link = within(card).getByRole('link')
-      expect(link).toHaveAccessibleName(MAIN_TOPIC_MAP[item.mainTopic].label)
-      expect(link).toHaveAttribute('href', `/materials?topic=${item.mainTopic}`)
-    }
+    const personCard = screen.getByRole('article')
+    const person = characters.find(
+      (c) => c.name === within(personCard).getByRole('heading').textContent
+    )
+    expect(person.verified).toBe(true)
+    const link = within(personCard).getByRole('link')
+    expect(link).toHaveAccessibleName(MAIN_TOPIC_MAP[person.mainTopic].label)
+    expect(link).toHaveAttribute('href', `/materials?topic=${person.mainTopic}`)
+  })
+})
+
+describe('StudyHubPage（艾宾浩斯复习与每日委托）', () => {
+  it('默认展示待复习卡片，展开参考要点并评分后推进复习进度', () => {
+    renderWithRouter(<StudyHubPage />)
+    expect(screen.getByText(/今日待复习 3 条/)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: '展开参考要点对照' }))
+    fireEvent.click(screen.getByRole('button', { name: /记住了/ }))
+    expect(screen.getByText(/今日待复习 2 条/)).toBeTruthy()
   })
 
-  it('素材未审定时不显示 fitFor / thesis / demo', () => {
-    const allUnreviewed = [...characters, ...quotes].every(
-      (item) => item.reviewed !== true
+  it('支持切换每日委托标签并打卡更新进度', () => {
+    renderWithRouter(
+      <Routes>
+        <Route path="/study" element={<StudyHubPage />} />
+      </Routes>,
+      ['/study?tab=commissions']
     )
-    const { container } = renderWithRouter(<HomePage />)
-    if (allUnreviewed) {
-      expect(container.querySelector('.home-fitfor')).toBeNull()
-      expect(container.querySelector('.home-thesis')).toBeNull()
-      expect(container.querySelector('.home-demo')).toBeNull()
-    }
+    expect(screen.getByText('0 / 4')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /精读今日 1 条人物素材/ }))
+    expect(screen.getByText('1 / 4')).toBeTruthy()
   })
 })
 
@@ -101,10 +102,7 @@ describe('MaterialsPage', () => {
 
   it('筛选条只显示有素材的方向', () => {
     renderWithRouter(<MaterialsPage />)
-    // 「探索与想象」当前没有素材，不应出现在筛选条里
-    expect(
-      screen.queryByRole('button', { name: /探索与想象/ })
-    ).toBeNull()
+    expect(screen.queryByRole('button', { name: /探索与想象/ })).toBeNull()
   })
 
   it('未审定的素材不渲染三段内容', () => {
