@@ -6,9 +6,16 @@ import HomePage from '../HomePage'
 import MaterialsPage from '../MaterialsPage'
 import StudyHubPage from '../StudyHubPage'
 import EnglishPage from '../EnglishPage'
+import PapersPage from '../PapersPage'
 import characters from '../../data/composition/characters.json'
 import * as aiService from '../../services/aiService'
 import { getDueReviewItems } from '../../services/studyData'
+import {
+  exportStudyData,
+  pullBackupFromServer,
+  pushBackupToServer,
+  saveConfig,
+} from '../../services/storageService'
 
 const verifiedNames = characters.filter((c) => c.verified).map((c) => c.name)
 
@@ -284,5 +291,51 @@ describe('EnglishPage（高考英语精析）', () => {
     })
 
     spy.mockRestore()
+  })
+})
+
+describe('PapersPage 与个人服务器同步', () => {
+  it('录入多学科试卷与卡壳点后自动存档并加入艾宾浩斯复习队列', () => {
+    renderWithRouter(<PapersPage />)
+    const beforeDue = getDueReviewItems().length
+
+    fireEvent.change(screen.getByLabelText('学科'), { target: { value: 'physics' } })
+    fireEvent.change(screen.getByLabelText('试卷名称'), { target: { value: '高三一模物理卷' } })
+    fireEvent.change(screen.getByLabelText(/得分/), { target: { value: '86' } })
+    fireEvent.change(screen.getByLabelText('满分'), { target: { value: '100' } })
+    fireEvent.change(screen.getByLabelText(/错题复盘/), { target: { value: '电磁感应双杆模型动量守恒条件漏判' } })
+    fireEvent.click(screen.getByRole('button', { name: '保存本次试卷记录' }))
+
+    expect(screen.getByText('高三一模物理卷')).toBeTruthy()
+    expect(screen.getByText(/得分率 86%/)).toBeTruthy()
+    expect(getDueReviewItems().length).toBe(beforeDue + 1)
+  })
+
+  it('支持通过 PUT / GET /api/study/backup 与个人服务器双向同步', async () => {
+    saveConfig({ serverUrl: 'https://my-server.example.com/', serverToken: 'tok-1' })
+    const backupJson = exportStudyData()
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce({ ok: true, status: 200 })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => backupJson,
+      })
+
+    await expect(pushBackupToServer()).resolves.toBe(true)
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://my-server.example.com/api/study/backup',
+      expect.objectContaining({ method: 'PUT' })
+    )
+
+    const restored = await pullBackupFromServer()
+    expect(restored).toBeGreaterThanOrEqual(0)
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://my-server.example.com/api/study/backup',
+      expect.objectContaining({ method: 'GET' })
+    )
+
+    fetchSpy.mockRestore()
   })
 })

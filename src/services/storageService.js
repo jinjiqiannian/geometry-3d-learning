@@ -7,7 +7,7 @@
 
 const PREFIX = 'jidong_v4_'
 const CONFIG_KEY = 'app_config'
-const BACKUP_KEYS = ['review_items', 'commissions_state', 'weekend_events']
+const BACKUP_KEYS = ['review_items', 'commissions_state', 'weekend_events', 'paper_records']
 
 export const DEFAULT_CONFIG = {
   storageMode: 'local', // 'local' | 'server'
@@ -106,4 +106,52 @@ export function importStudyData(jsonText) {
     }
   }
   return restored
+}
+
+/**
+ * 个人服务器双向同步协议（REST）：
+ * - 上传：PUT {serverUrl}/api/study/backup  (Body: jidong-study-backup JSON)
+ * - 拉取：GET {serverUrl}/api/study/backup  (Resp: jidong-study-backup JSON)
+ */
+function buildServerEndpoint(cfg) {
+  const base = (cfg.serverUrl || '').trim().replace(/\/+$/, '')
+  if (!base) {
+    throw new Error('请先填写个人服务器地址（Server URL）')
+  }
+  return {
+    url: `${base}/api/study/backup`,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(cfg.serverToken ? { Authorization: `Bearer ${cfg.serverToken}` } : {}),
+    },
+  }
+}
+
+export async function pushBackupToServer() {
+  const cfg = getConfig()
+  const { url, headers } = buildServerEndpoint(cfg)
+  const payload = exportStudyData()
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers,
+    body: payload,
+  })
+  if (!res.ok) {
+    throw new Error(`上传同步失败（HTTP ${res.status}）`)
+  }
+  return true
+}
+
+export async function pullBackupFromServer() {
+  const cfg = getConfig()
+  const { url, headers } = buildServerEndpoint(cfg)
+  const res = await fetch(url, {
+    method: 'GET',
+    headers,
+  })
+  if (!res.ok) {
+    throw new Error(`拉取同步失败（HTTP ${res.status}）`)
+  }
+  const text = await res.text()
+  return importStudyData(text)
 }

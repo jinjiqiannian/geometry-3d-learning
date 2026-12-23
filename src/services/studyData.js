@@ -10,6 +10,12 @@ export const SUBJECTS = [
   { id: 'chinese', label: '语文' },
   { id: 'english', label: '英语' },
   { id: 'math', label: '数学' },
+  { id: 'physics', label: '物理' },
+  { id: 'chemistry', label: '化学' },
+  { id: 'biology', label: '生物' },
+  { id: 'history', label: '历史' },
+  { id: 'politics', label: '政治' },
+  { id: 'geography', label: '地理' },
   { id: 'general', label: '通用' },
 ]
 
@@ -20,6 +26,7 @@ export const EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15, 30]
 const REVIEW_KEY = 'review_items'
 const COMMISSIONS_KEY = 'commissions_state'
 const WEEKEND_KEY = 'weekend_events'
+const PAPERS_KEY = 'paper_records'
 
 export function todayKey(date = new Date()) {
   const y = date.getFullYear()
@@ -203,4 +210,55 @@ export function toggleWeekendEventDone(note = '', now = new Date()) {
   }
   setItem(WEEKEND_KEY, next)
   return { ...next, isWeekend: current.isWeekend }
+}
+
+// ── 多学科试卷检测档案 ────────────────────────────────
+
+export function getPaperRecords() {
+  const saved = getItem(PAPERS_KEY, [])
+  return Array.isArray(saved) ? saved : []
+}
+
+export function addPaperRecord({
+  subject = 'math',
+  title,
+  score = '',
+  totalScore = 150,
+  durationMin = '',
+  stuckNotes = '',
+  syncToReview = true,
+}) {
+  const cleanTitle = title.trim()
+  if (!cleanTitle) return null
+  const numScore = score === '' ? null : Number(score)
+  const numTotal = Number(totalScore) || 150
+  const record = {
+    id: `paper-${Date.now()}`,
+    subject,
+    title: cleanTitle,
+    score: Number.isFinite(numScore) ? numScore : null,
+    totalScore: numTotal,
+    durationMin: durationMin === '' ? null : Number(durationMin),
+    stuckNotes: stuckNotes.trim(),
+    date: todayKey(),
+    updatedAt: new Date().toISOString(),
+  }
+  const next = [record, ...getPaperRecords()]
+  setItem(PAPERS_KEY, next)
+
+  if (syncToReview && record.stuckNotes) {
+    addReviewItem({
+      subject,
+      title: `${cleanTitle} · 复盘卡壳点`,
+      prompt: `回顾「${cleanTitle}」，用自己的话讲清本次卡壳的题型与错因：`,
+      answer: record.stuckNotes,
+    })
+  }
+  return record
+}
+
+export function deletePaperRecord(id) {
+  const next = getPaperRecords().filter((item) => item.id !== id)
+  setItem(PAPERS_KEY, next)
+  return next
 }

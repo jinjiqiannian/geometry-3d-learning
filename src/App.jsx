@@ -10,6 +10,7 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const StudyHubPage = lazy(() => import('./pages/StudyHubPage'));
 const MaterialsPage = lazy(() => import('./pages/MaterialsPage'));
 const EnglishPage = lazy(() => import('./pages/EnglishPage'));
+const PapersPage = lazy(() => import('./pages/PapersPage'));
 
 // ── Suspense fallback ──
 // 延迟 160ms 才现身：chunk 已在缓存里的快路由不会闪任何东西。
@@ -88,7 +89,14 @@ const router = createHashRouter([
           </WrappedRoute>
         ),
       },
-      { path: 'papers', element: <h1 className="page-placeholder">试卷建设中。</h1> },
+      {
+        path: 'papers',
+        element: (
+          <WrappedRoute>
+            <PapersPage />
+          </WrappedRoute>
+        ),
+      },
       // 旧链接兜底：/search、/teach、/explore 等历史路径统一回到首页
       { path: '*', element: <Navigate to="/" replace /> },
     ],

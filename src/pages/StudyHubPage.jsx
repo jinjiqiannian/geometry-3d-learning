@@ -17,6 +17,8 @@ import {
   exportStudyData,
   getConfig,
   importStudyData,
+  pullBackupFromServer,
+  pushBackupToServer,
   saveConfig,
 } from '../services/storageService'
 import FeynmanPanel from '../components/FeynmanPanel'
@@ -53,6 +55,7 @@ export default function StudyHubPage() {
   // AI 与服务器配置
   const [config, setConfig] = useState(() => getConfig())
   const [statusMsg, setStatusMsg] = useState('')
+  const [syncing, setSyncing] = useState(false)
 
   const currentCard = dueReviews[0] || null
   const completedCommissions = commissions.items.filter((i) => i.done).length
@@ -129,6 +132,36 @@ export default function StudyHubPage() {
       setStatusMsg(err.message || '导入失败，请检查文件格式。')
     } finally {
       e.target.value = ''
+    }
+  }
+
+  const handleServerPush = async () => {
+    setSyncing(true)
+    setStatusMsg('')
+    try {
+      saveConfig(config)
+      await pushBackupToServer()
+      setStatusMsg('已上传备份到个人服务器。')
+    } catch (err) {
+      setStatusMsg(err.message || '上传同步失败，请检查服务器地址与接口。')
+    } finally {
+      setSyncing(false)
+    }
+  }
+
+  const handleServerPull = async () => {
+    setSyncing(true)
+    setStatusMsg('')
+    try {
+      saveConfig(config)
+      const count = await pullBackupFromServer()
+      refreshReviewState()
+      setWeekend(getWeekendEvent())
+      setStatusMsg(`已从个人服务器拉取并恢复 ${count} 组学习记录。`)
+    } catch (err) {
+      setStatusMsg(err.message || '拉取同步失败，请检查服务器地址与接口。')
+    } finally {
+      setSyncing(false)
     }
   }
 
@@ -467,9 +500,9 @@ export default function StudyHubPage() {
           </form>
 
           <article className="study-card">
-            <h2 className="study-card-title">学习数据备份与迁移</h2>
+            <h2 className="study-card-title">学习数据备份与个人服务器同步</h2>
             <p className="study-card-prompt">
-              导出为标准 JSON 文件，随时可换机恢复或导入你的个人服务器。
+              支持导出标准 JSON 本地备份；配置个人服务器地址后，可直接通过 PUT / GET /api/study/backup 实现双向同步。
             </p>
             <div className="study-backup-row">
               <button
@@ -488,6 +521,22 @@ export default function StudyHubPage() {
                   hidden
                 />
               </label>
+              <button
+                type="button"
+                className="study-btn-outline"
+                disabled={syncing}
+                onClick={handleServerPush}
+              >
+                {syncing ? '同步中…' : '上传到个人服务器'}
+              </button>
+              <button
+                type="button"
+                className="study-btn-outline"
+                disabled={syncing}
+                onClick={handleServerPull}
+              >
+                从个人服务器拉取
+              </button>
             </div>
             {statusMsg && <p className="study-status">{statusMsg}</p>}
           </article>
